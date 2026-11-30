@@ -2,14 +2,28 @@
 
 @section('page-title', 'Lista de Recursos')
 
+@section('breadcrumb')
+    @include('partials.admin.breadcrumb', ['items' => [
+        ['label' => 'Início', 'url' => route('admin.index')],
+        ['label' => 'Recursos'],
+    ]])
+@endsection
+
 @section('content')
 
     <div class="container">
-
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-folder2-open text-muted"></i>
-                <h6 class="mb-0 text-muted fw-normal">Lista de Recursos</h6>
+        <div class="page-header">
+            <div class="page-header-title">
+                <div class="icon-wrap">
+                    <i class="bi bi-folder2-open"></i>
+                </div>
+                <div>
+                    <h4>Lista de Recursos</h4>
+                    <span>
+                        {{ $appeals->total() }}
+                        {{ $appeals->total() === 1 ? 'recurso encontrado' : 'recursos encontrados' }}
+                    </span>
+                </div>
             </div>
         </div>
 
@@ -58,20 +72,19 @@
             </div>
         </form>
 
-        <table class="table table-hover align-middle">
-            <caption>Vestibulinho LF - {{ $process?->year }} - Recursos registrados ({{ $appeals->total() }})</caption>
-            <thead class="table-success text-center">
+        <table class="table table-striped">
+            <thead class="table-success">
                 <tr>
-                    <th scope="col"><i class="bi bi-upc me-1"></i>Protocolo</th>
-                    <th scope="col"><i class="bi bi-hash me-1"></i>Inscrição</th>
-                    <th scope="col"><i class="bi bi-person me-1"></i>Candidato</th>
-                    <th scope="col"><i class="bi bi-tag me-1"></i>Tipo</th>
-                    <th scope="col"><i class="bi bi-search me-1"></i>Situação</th>
-                    <th scope="col"><i class="bi bi-calendar-check me-1"></i>Decisão</th>
-                    <th scope="col"><i class="bi bi-gear me-1"></i>Ação</th>
+                    <th scope="col" class="text-center">Protocolo</th>
+                    <th scope="col" class="text-center">Inscrição</th>
+                    <th scope="col">Candidato</th>
+                    <th scope="col" class="text-center">Tipo</th>
+                    <th scope="col" class="text-center">Situação</th>
+                    <th scope="col">Decisão</th>
+                    <th scope="col">Ação</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="table-group-divider">
                 @forelse ($appeals as $appeal)
                     <tr>
                         <th scope="row" class="text-center">{{ $appeal->protocol }}</th>
@@ -131,7 +144,7 @@
             </tbody>
         </table>
 
-        {{ $appeals->links('pagination::bootstrap-5') }}
+        {{ $appeals->links() }}
     </div>
 
 @endsection
