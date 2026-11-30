@@ -144,7 +144,7 @@
                 responsive: true,
                 autoWidth: true,
                 lengthChange: true,
-                pageLength: 25,
+                pageLength: 50,
                 lengthMenu: [
                     [10, 25, 50, -1],
                     [10, 25, 50, "Todos"]

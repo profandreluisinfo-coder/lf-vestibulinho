@@ -3,10 +3,9 @@
 @section('page-title', 'Importar Notas')
 
 @section('breadcrumb')
-    @include('partials.admin.breadcrumb', ['items' => [
-        ['label' => 'Início', 'url' => route('admin.index')],
-        ['label' => 'Importar Notas'],
-    ]])
+    @include('partials.admin.breadcrumb', [
+        'items' => [['label' => 'Início', 'url' => route('admin.index')], ['label' => 'Importar Notas']],
+    ])
 @endsection
 
 @section('content')
@@ -33,58 +32,17 @@
                 <div class="progress-bar progress-bar-striped progress-bar-animated" id="progress-bar" role="progressbar"
                     style="width: 0%">0%</div>
             </div>
-
-            {{-- ALERTA --}}
-            <div class="alert alert-warning d-flex align-items-center bg-warning py-2 px-3 text-white">
-                <i class="bi bi-exclamation-triangle-fill me-1"></i>
-                <strong>Leia antes de importar</strong>
-            </div>
-
-            <div class="mb-3 shadow-sm border border-warning-subtle rounded d-flex flex-column mb-3">
-
-                <div class="p-3 mb-3">Na planilha de notas a importar, o arquivo deve conter obrigatoriamente os seguintes
-                    cabeçalhos, na seguinte ordem:
-                </div>
-
-                <div class="table-responsive">
-                    <table class="table table-sm">
-                        <caption class="py-2 px-3 text-muted" style="font-size:12px;"><i
-                                class="bi bi-info-circle me-2"></i>Modelo de cabeçalho esperado</caption>
-                        <thead class="table-light">
-                            <tr>
-                                <th scope="col">inscription_id</th>
-                                <th scope="col">user_id</th>
-                                <th scope="col">user_cpf</th>
-                                <th scope="col">user_name</th>
-                                <th scope="col">user_birth</th>
-                                <th scope="col">points</th>
-                            </tr>
-                        </thead>
-                    </table>
-                </div>
-
-                <div class="list-group gap-2 px-3 py-3">
-                    <span class="fw-semibold me-1">Observações:</span>
-                    <span><i class="bi bi-check2-circle text-success me-2"></i>Os cabeçalhos devem
-                        estar sem acentos ou espaços extras.</span>
-                    <span><i class="bi bi-check2-circle text-success me-2"></i>Cada importação
-                        substituirá os dados anteriores.</span>
-                    <span><i class="bi bi-check2-circle text-success me-2"></i>Formato aceito:
-                        .xlsx (máx. 10MB)</span>
-                </div>
-
-            </div>
-
             <form id="import-results" action="{{ route('admin.import.store') }}" method="POST"
                 data-redirect="{{ route('admin.import.index') }}">
                 @csrf
 
                 <div class="form-group mb-3">
-                    <label for="file" class="form-label fw-semibold">
-                        Selecione o arquivo <span class="text-danger">*</span>
-                    </label>
+                    <label for="file" class="form-label required">Selecione um arquivo Excel (.xlsx) com as notas dos
+                        candidatos</label>
 
-                    <input type="file" name="file" id="file" class="form-control" required>
+                    <input type="file" name="file" id="file" class="form-control" aria-describedby="fileHelp">
+                    <small id="fileHelp" class="form-text text-muted" style="font-size: 0.65rem;">Dúvidas? Clique <a
+                            href="#" data-bs-toggle="modal" data-bs-target="#helpModal">aqui</a></small>
                 </div>
 
                 <div class="progress mb-3 d-none" id="progress-wrapper">
@@ -95,8 +53,59 @@
                 <button type="submit" class="btn btn-primary btn-sm" id="btn-submit">
                     <i class="bi bi-upload"></i> Importar
                 </button>
-
             </form>
+
+            {{-- Modal de ajuda --}}
+            <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="helpModalLabel"><i class="bi bi-question-circle me-2"></i>Como
+                                funciona a importação?</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3 d-flex flex-column mb-3">
+
+                                <div class="mb-3">Na planilha de notas a importar, o arquivo deve conter
+                                    obrigatoriamente os seguintes
+                                    cabeçalhos, na seguinte ordem:
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <caption class="py-2 px-3 text-muted" style="font-size:12px;"><i
+                                                class="bi bi-info-circle me-2"></i>Modelo de cabeçalho esperado</caption>
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th scope="col">inscription_id</th>
+                                                <th scope="col">user_id</th>
+                                                <th scope="col">user_cpf</th>
+                                                <th scope="col">user_name</th>
+                                                <th scope="col">user_birth</th>
+                                                <th scope="col">points</th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </div>
+
+                                <div class="list-group gap-2 py-3">
+                                    <span class="fw-semibold me-1">Observações:</span>
+                                    <span><i class="bi bi-check2-circle text-success me-2"></i>Os cabeçalhos devem
+                                        estar sem acentos ou espaços extras.</span>
+                                    <span><i class="bi bi-check2-circle text-success me-2"></i>Cada importação
+                                        substituirá os dados anteriores.</span>
+                                    <span><i class="bi bi-check2-circle text-success me-2"></i>Formato aceito:
+                                        .xlsx (máx. 10MB)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         @endif
     </div>
 

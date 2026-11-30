@@ -91,7 +91,7 @@
                                 são definidos manualmente. Resultado: 40 candidatos de Ampla Concorrência e 5 de PcD.</p>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="bi bi-check-lg me-1"></i>Entendi</button>
+                            <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal"><i class="bi bi-check-lg me-1"></i>Entendi</button>
                         </div>
                     </div>
                 </div>

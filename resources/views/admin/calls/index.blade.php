@@ -63,18 +63,18 @@
         </div>
 
         <div class="table-responsive">
-            <table class="table table-striped align-middle">
+            <table class="table table-striped">
                 <thead>
                     <tr class="table-success">
                         <th scope="col" class="text-center">Chamada</th>
-                        <th scope="col">Data</th>
+                        <th scope="col" class="text-center">Data</th>
                         <th scope="col">Hora</th>
                         <th scope="col" class="text-center">Candidatos</th>
                         <th scope="col" class="text-center">Status</th>
                         <th scope="col">Ações</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="table-group-divider">
                     @forelse ($callLists as $callList)
                         <tr>
                             <th scope="row" class="text-center">{{ $callList->number }}</th>
@@ -140,7 +140,7 @@
                     <tfoot>
                         <tr class="table-success">
                             <th scope="row" class="text-center">Total: {{ $callLists->count() }}</th>
-                            <th></th>
+                            <th class="text-center"></th>
                             <th></th>
                             <th scope="row" class="text-center">
                                 {{ $callLists->sum('calls_count') }} candidatos
