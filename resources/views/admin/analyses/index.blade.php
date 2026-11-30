@@ -86,14 +86,27 @@
     </style>
 @endpush
 
+@section('breadcrumb')
+    @include('partials.admin.breadcrumb', ['items' => [
+        ['label' => 'Início', 'url' => route('admin.index')],
+        ['label' => $ui['heading']],
+    ]])
+@endsection
+
 @section('content')
-
     <div class="container">
-
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <div class="d-flex align-items-center gap-2">
-                <i class="bi {{ $ui['icon'] }}" aria-hidden="true"></i>
-                <h1 class="h6 mb-0 text-muted fw-normal">{{ $ui['heading'] }}</h1>
+        <div class="page-header">
+            <div class="page-header-title">
+                <div class="icon-wrap">
+                    <i class="bi {{ $ui['icon'] }}"></i>
+                </div>
+                <div>
+                    <h4>{{ $ui['heading'] }}</h4>
+                    <span>
+                        Vestibulinho LF - {{ $process?->year }} -
+                        {{ $ui['caption'] }}
+                    </span>
+                </div>
             </div>
         </div>
 
@@ -112,16 +125,13 @@
         @endif
 
         @if ($users->isEmpty())
-
             <div class="text-center text-muted py-5">
                 <i class="bi bi-inbox fs-1 d-block mb-2" aria-hidden="true"></i>
                 <p class="mb-0">
                     {{ $ui['empty'] }}
                 </p>
             </div>
-
         @else
-
             {{-- Filtro por situação, com contagem. --}}
             <div class="status-filter btn-group flex-wrap mb-3"
                 role="group"
@@ -137,7 +147,6 @@
                 </button>
 
                 @foreach ($statusMap as $key => $meta)
-
                     <button type="button"
                         class="btn btn-outline-secondary"
                         data-filter="{{ $key }}"
@@ -150,58 +159,35 @@
                             {{ $counts[$key] ?? 0 }}
                         </span>
                     </button>
-
                 @endforeach
-
             </div>
 
             <div class="table-responsive">
-
-                <table id="subscribers" class="table table-hover align-middle">
-
-                    <caption>
-                        Vestibulinho LF - {{ $process?->year }} -
-                        {{ $ui['caption'] }}
-                    </caption>
-
-                    <thead class="table-success text-center">
+                <table id="subscribers" class="table table-striped">
+                    <thead class="table-success">
                         <tr>
-                            <th scope="col">
-                                <i class="bi bi-hash me-1" aria-hidden="true"></i>
+                            <th scope="col" class="text-center">
                                 Inscrição
                             </th>
-
                             <th scope="col">
-                                <i class="bi bi-person me-1" aria-hidden="true"></i>
                                 {{ $ui['nameHeader'] }}
                             </th>
-
                             <th scope="col">
-                                <i class="bi {{ $ui['icon'] }} me-1" aria-hidden="true"></i>
-                                {{ $ui['detailHeader'] }}
+                               {{ $ui['detailHeader'] }}
                             </th>
-
-                            <th scope="col">
-                                <i class="bi bi-file-earmark-medical me-1" aria-hidden="true"></i>
+                            <th scope="col" class="text-center">
                                 {{ $ui['fileHeader'] }}
                             </th>
-
-                            <th scope="col">
-                                <i class="bi bi-search me-1" aria-hidden="true"></i>
+                            <th scope="col" class="text-center">
                                 Status
                             </th>
-
                             <th scope="col" class="text-nowrap">
-                                <i class="bi bi-gear me-1" aria-hidden="true"></i>
                                 Ação
                             </th>
                         </tr>
                     </thead>
-
                     <tbody>
-
                         @foreach ($users as $user)
-
                             @php
                                 // Registro da análise (pne / lgbt) e o arquivo enviado.
                                 $analysis = $user->{$type->relation()};
@@ -242,25 +228,18 @@
                                 $canViewAppeal = $status === 'rejected'
                                     && (bool) $appeal;
                             @endphp
-
                             <tr data-id="{{ $user->id }}">
-
                                 <th scope="row" class="text-center">
                                     {{ $user->inscription?->id ?? '-' }}
                                 </th>
-
                                 <td>
                                     {{ $displayName }}
                                 </td>
-
-                                <td class="text-center">
+                                <td>
                                     {{ $analysis?->{$ui['detailField']} ?: '-' }}
                                 </td>
-
-                                <td class="text-center">
-
+                                <td>
                                     @if ($file)
-
                                         <a href="{{ Storage::url($file) }}"
                                             target="_blank"
                                             rel="noopener"
@@ -271,20 +250,14 @@
                                             <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
                                             {{ $type->fileButton() }}
                                         </a>
-
                                     @else
-
                                         <span class="text-muted">Nenhum arquivo</span>
-
                                     @endif
-
                                 </td>
-
                                 {{-- Status do candidato. --}}
                                 <td class="text-center"
                                     data-order="{{ $status }}"
                                     data-search="{{ $status }}">
-
                                     <span class="badge {{ $meta['class'] }} d-inline-flex align-items-center gap-1"
 
                                         @if ($hasObservation)
@@ -311,14 +284,10 @@
                                             Aguardando análise
                                         </div>
                                     @endif
-
                                 </td>
-
                                 {{-- Ações disponíveis. --}}
                                 <td class="col-actions">
-
                                     <div class="d-flex gap-1">
-
                                         {{-- Imprimir dados do candidato. --}}
                                         <a href="{{ route('admin.analyses.pdf', [
                                             'type' => $type->value,
@@ -328,64 +297,46 @@
                                             title="Imprimir dados do candidato"
                                             aria-label="Imprimir dados de {{ $user->name }}"
                                             target="_blank">
-
                                             <i class="bi bi-printer" aria-hidden="true"></i>
-
                                             <span class="d-none d-xl-inline">
                                                 Imprimir
                                             </span>
-
                                         </a>
 
                                         {{-- Análise inicial: deferir ou indeferir. --}}
                                         @if ($canAnalyze)
-
                                             <a href="{{ route('admin.analyses.accept.form', $routeParams) }}"
                                                 class="btn btn-sm btn-success"
                                                 title="Deferir"
                                                 aria-label="Deferir {{ $user->name }}">
-
                                                 <i class="bi bi-check-lg" aria-hidden="true"></i>
-
                                                 <span class="d-none d-xl-inline">
                                                     Deferir
                                                 </span>
-
                                             </a>
-
                                             <a href="{{ route('admin.analyses.reject.form', $routeParams) }}"
                                                 class="btn btn-sm btn-danger"
                                                 title="Indeferir"
                                                 aria-label="Indeferir {{ $user->name }}">
-
                                                 <i class="bi bi-x-lg" aria-hidden="true"></i>
-
                                                 <span class="d-none d-xl-inline">
                                                     Indeferir
                                                 </span>
-
                                             </a>
-
                                         @endif
 
                                         {{-- Consulta ou registro de recurso. --}}
                                         @if ($canViewAppeal)
-
                                             <a href="{{ route('admin.appeals.show', $appeal) }}"
                                                 class="btn btn-sm btn-outline-secondary"
                                                 title="Ver recurso"
                                                 aria-label="Ver recurso de {{ $user->name }}">
-
                                                 <i class="bi bi-folder2-open" aria-hidden="true"></i>
-
                                                 <span class="d-none d-xl-inline">
                                                     Ver recurso
                                                 </span>
-
                                             </a>
-
                                         @elseif ($canRegisterAppeal)
-
                                             <a href="{{ route('admin.appeals.create', [
                                                 $user->id,
                                                 $type->relation(),
@@ -393,49 +344,32 @@
                                                 class="btn btn-sm btn-warning"
                                                 title="Registrar recurso"
                                                 aria-label="Registrar recurso de {{ $user->name }}">
-
                                                 <i class="bi bi-folder-plus" aria-hidden="true"></i>
-
                                                 <span class="d-none d-xl-inline">
                                                     Registrar recurso
                                                 </span>
-
                                             </a>
-
                                         @endif
 
                                         {{-- Indicação de encerramento das análises. --}}
                                         @if ($allocated)
-
                                             <span class="text-muted small align-self-center">
                                                 <i class="bi bi-lock" aria-hidden="true"></i>
                                                 Análise encerrada
                                             </span>
-
                                         @endif
-
                                     </div>
-
                                 </td>
-
                             </tr>
-
                         @endforeach
-
                     </tbody>
-
                 </table>
-
             </div>
-
         @endif
-
     </div>
-
 @endsection
 
 @push('plugins')
-
     <!-- DataTables -->
     <script src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
@@ -457,12 +391,11 @@
 @endpush
 
 @push('scripts')
-
-    <script src="{{ asset('assets/js/admin/datatables/shared.js') }}"></script>
-
     <script>
         $(function() {
-
+            const language = {
+                url: 'https://cdn.datatables.net/plug-ins/1.13.4/i18n/pt-BR.json'
+            };
             const $table = $('#subscribers');
 
             if (!$table.length) return;
@@ -473,6 +406,7 @@
                 $table.DataTable() :
                 $table.DataTable({
                     responsive: true,
+                    language: language,
                     order: [
                         [0, 'asc']
                     ]

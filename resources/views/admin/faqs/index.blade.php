@@ -117,7 +117,7 @@
                                         {{ $faq->category?->category }}</span>
                                     <span class="mx-2"><i class="bi bi-floppy me-1"></i>
                                         {{ $faq->created_at->format('d/m/Y H:i:s') }}</span>
-                                    <span class="mx-2"><i class="bi bi-pencil-square me-1"></i>
+                                    <span class="mx-2"><i class="bi bi-pencil me-1"></i>
                                         {{ $faq->updated_at->format('d/m/Y H:i:s') }}</span>
 
                                     <span class="ms-2">
@@ -142,7 +142,7 @@
                                         </button>
 
                                         <a href="{{ route('admin.faqs.edit', $faq->id) }}" class="btn btn-sm btn-outline-primary">
-                                            <i class="bi bi-pencil-square" title="Editar"></i> Editar
+                                            <i class="bi bi-pencil" title="Editar"></i> Editar
                                         </a>
 
                                         <form id="delete-faq-form-{{ $faq->id }}"

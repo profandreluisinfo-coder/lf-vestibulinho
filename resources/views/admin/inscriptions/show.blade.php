@@ -6,12 +6,33 @@
     <link rel="stylesheet" href="{{ asset('assets/css/admin/inscriptions/show.css') }}">
 @endpush
 
+@section('breadcrumb')
+    @include('partials.admin.breadcrumb', [
+        'items' => [
+            ['label' => 'Início', 'url' => route('admin.index')],
+            ['label' => 'Candidatos Inscritos', 'url' => route('admin.inscriptions.index')],
+            ['label' => 'Detalhes da Inscrição'],
+        ],
+    ])
+@endsection
+
 @section('content')
     <div class="container">
 
-        <div class="d-flex justify-content-end mb-3">
+        <div class="page-header">
+            <div class="page-header-title">
+                <div class="icon-wrap">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+                <div>
+                    <h4>Detalhes da Inscrição</h4>
+                    <span>
+                        {{ $user->name }}
+                    </span>
+                </div>                
+            </div>
             <a href="{{ route('admin.inscriptions.edit', $user) }}" class="btn btn-sm btn-primary">
-                <i class="bi bi-pencil-square me-1"></i>Editar dados do candidato
+                <i class="bi bi-pencil me-1"></i>Editar dados
             </a>
         </div>
 
@@ -270,17 +291,7 @@
                         </div>
                     </div>
                 @endif
-
-                {{-- ===================== BOTÕES ===================== --}}
-                <div class="d-flex justify-content-end gap-2 mb-5">
-                    <a href="{{ route('admin.inscriptions.index') }}" class="btn btn-sm btn-secondary">
-                        <i class="bi bi-arrow-left me-1"></i>Voltar
-                    </a>
-                </div>
-
             </div>
-
         @endif
-
     </div>
 @endsection

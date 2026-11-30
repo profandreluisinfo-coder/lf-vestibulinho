@@ -22,7 +22,7 @@ function onEmailInput() {
     } else {
         el.classList.remove('input-error');
         el.classList.add('input-ok');
-        msg.innerHTML = '<i class="bi bi-check-circle-fill"></i> E-mail válido';
+        msg.innerHTML = '<i class="bi bi-check-lg-fill"></i> E-mail válido';
         msg.className = 'field-msg ok';
         btn.disabled = false; // Habilita o botão quando email válido
     }
@@ -87,7 +87,7 @@ async function doResend(btn) {
         }
 
         btn.innerHTML = `
-      <i class="bi bi-check-circle-fill"></i>
+      <i class="bi bi-check-lg-fill"></i>
       Enviado!
     `;
 

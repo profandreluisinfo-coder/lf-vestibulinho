@@ -12,7 +12,6 @@
 @section('content')
 
     <div class="container">
-        {{-- Cabeçalho da página --}}
         <div class="page-header">
             <div class="page-header-title">
                 <div class="icon-wrap">
@@ -54,7 +53,7 @@
                             <td>
                                 <div class="d-flex gap-2">
                                     <a href="{{ route('admin.courses.edit', ['course' => $course]) }}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Editar curso" aria-label="Editar curso">
-                                        <i class="bi bi-pencil"></i>
+                                        <i class="bi bi-pencil"></i> Editar
                                     </a>
 
                                     {{-- Excluir --}}
@@ -70,7 +69,7 @@
                                     {{ $course->id }},
                                     {{ Js::from($course->name) }}
                                 )">
-                                        <i class="bi bi-trash"></i>
+                                        <i class="bi bi-trash"></i> Excluir
                                     </button>
 
                                 </div>

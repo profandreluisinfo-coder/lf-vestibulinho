@@ -14,7 +14,6 @@
         $results = \App\Models\Process::paginate(10);
     @endphp
     <div class="container">
-        {{-- Cabeçalho da página --}}
         <div class="page-header">
             <div class="page-header-title">
                 <div class="icon-wrap">
@@ -29,13 +28,12 @@
                 </div>
             </div>
             <a href="{{ route('admin.process.edit', $process?->id) }}" class="btn btn-sm btn-primary">
-                <i class="bi bi-pencil-square"></i>
+                <i class="bi bi-pencil"></i>
                 {{ $process?->exists() ? 'Editar Eventos' : 'Definir Eventos' }}
             </a>
         </div>
 
         @if ($process?->exists())
-            {{-- Status do Processo --}}
             <form id="process-access-form" class="mb-4" action="{{ route('admin.process.activate', $process) }}" method="POST">
                 @csrf
                 @method('PUT')

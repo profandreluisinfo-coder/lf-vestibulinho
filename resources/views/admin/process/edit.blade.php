@@ -35,11 +35,8 @@
     ]])
 @endsection
 
-@section('content')
-   
+@section('content')   
     <div class="container">
-
-        {{-- Cabeçalho da página --}}
         <div class="page-header">
             <div class="page-header-title">
                 <div class="icon-wrap">
@@ -50,7 +47,6 @@
                 </div>
             </div>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card border-0" style="box-shadow: var(--shadow-sm); border-radius: var(--radius-md);">
@@ -343,13 +339,9 @@
                             {{-- Botões --}}
                             <div class="d-flex gap-2 pt-3 border-top">
                                 <button type="submit" class="btn btn-sm btn-success">
-                                    <i class="bi bi-check-circle"></i>Salvar
+                                    <i class="bi bi-check-lg"></i>Salvar
                                 </button>
-                                <a href="{{ route('admin.process.show') }}" class="btn btn-sm btn-secondary">
-                                    <i class="bi bi-arrow-left"></i> Voltar
-                                </a>
                             </div>
-
                         </form>
                     </div>
                 </div>

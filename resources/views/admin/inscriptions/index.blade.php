@@ -17,7 +17,6 @@
 @section('content')
 
     <div class="container">
-        {{-- Cabeçalho da página --}}
         <div class="page-header">
             <div class="page-header-title">
                 <div class="icon-wrap">
@@ -85,7 +84,10 @@
                     columns: [{
                             data: 'inscription_id',
                             name: 'inscription_id',
-                            className: 'text-center'
+                            className: 'text-center',
+                            render: function(data) {
+                                return '<strong>' + data + '</strong>';
+                            }
                         },
                         {
                             data: 'name',

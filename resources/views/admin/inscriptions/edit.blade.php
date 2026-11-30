@@ -7,6 +7,16 @@
     <link rel="stylesheet" href="{{ asset('assets/css/admin/inscriptions/show.css') }}">
 @endpush
 
+@section('breadcrumb')
+    @include('partials.admin.breadcrumb', [
+        'items' => [
+            ['label' => 'Início', 'url' => route('admin.index')],
+            ['label' => $user->name, 'url' => route('admin.inscriptions.show', $user)],
+            ['label' => 'Editar Dados'],
+        ],
+    ])
+@endsection
+
 @php
     /*
      * ATENÇÃO: ajuste os TEXTOS destas listas conforme o seu sistema.
@@ -47,6 +57,20 @@
 
 @section('content')
     <div class="container">
+
+        <div class="page-header">
+            <div class="page-header-title">
+                <div class="icon-wrap">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+                <div>
+                    <h4>Editar Inscrição</h4>
+                    <span>
+                        Inscrição #{{ $user->id }} - {{ $user->name }}
+                    </span>
+                </div>                
+            </div>
+        </div>
 
         {{-- Resumo de erros --}}
         @if ($errors->any())
@@ -242,12 +266,9 @@
             </div>
 
             {{-- ===================== BOTÕES ===================== --}}
-            <div class="d-flex justify-content-end gap-2 mb-5">
-                <a href="{{ route('admin.inscriptions.show', $user) }}" class="btn btn-sm btn-secondary">
-                    <i class="bi bi-arrow-left me-1"></i>Voltar
-                </a>
-                <button type="submit" class="btn btn-sm btn-primary">
-                    <i class="bi bi-check-lg me-1"></i>Salvar alterações
+            <div>
+                <button type="submit" class="btn btn-sm btn-success">
+                    <i class="bi bi-check-lg me-1"></i>Salvar
                 </button>
             </div>
         </form>

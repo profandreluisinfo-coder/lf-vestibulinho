@@ -415,7 +415,7 @@ class InscriptionController extends Controller
                 'lgbt', // a view de PcD mostra o nome social quando deferido
                 'appeals' => fn($query) => $query->where('type', $appealType),
             ])
-            ->get();
+            ->paginate(25);
     }
 
     /**
