@@ -447,9 +447,7 @@
             };
 
             initTooltips();
-
             table.on('draw.dt responsive-display.dt', initTooltips);
-
         });
     </script>
 
