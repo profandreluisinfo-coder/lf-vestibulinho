@@ -10,6 +10,22 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 class ReportService
 {
+    public const LIST_COLUMNS = [
+        'registration' => 'Inscrição',
+        'candidate' => 'Candidato',
+        'gender' => 'Gênero',
+        'social_name' => 'Nome Social',
+        'social_name_status' => 'Situação do Nome Social',
+        'course' => 'Curso',
+        'school' => 'Escola',
+        'burgh' => 'Bairro',
+        'pcd_status' => 'Situação PcD',
+        'pcd_condition' => 'Condição',
+        'pcd_support' => 'Suporte necessário',
+    ];
+
+    public const DEFAULT_LIST_COLUMNS = ['registration', 'candidate', 'course'];
+
     // Monta a consulta com os filtros (usada pela Lista e pelo Resumo)
     private function filteredQuery(array $filters): Builder
     {
@@ -48,6 +64,12 @@ class ReportService
             });
         }
 
+        if (! empty($filters['burgh'])) {
+            $query->whereHas('user', function ($q) use ($filters) {
+                $q->where('burgh', $filters['burgh']);
+            });
+        }
+
         // Processo/ano
         if (! empty($filters['process_id'])) {
             $query->where('inscriptions.process_id', $filters['process_id']);
@@ -59,31 +81,77 @@ class ReportService
     // RELATÓRIO TIPO LISTA
     public function candidatesList(array $filters): LengthAwarePaginator
     {
-        return $this->filteredQuery($filters)
-            ->with(['user.pne', 'user.lgbt', 'user.academic', 'course'])
+        return $this->listQuery($filters)
             ->latest('id')
-            ->paginate(20)
+            ->paginate(25)
             ->withQueryString();
     }
 
     // Mesma lista, mas SEM paginação (para o PDF)
     public function candidatesListAll(array $filters): \Illuminate\Database\Eloquent\Collection
     {
-        return $this->filteredQuery($filters)
-            ->select([
-                'id',
-                'user_id',
-                'course_id',
-            ])
-            ->with([
-                'user:id,name,gender',
-                'user.pne:id,user_id,status,description,support',
-                'user.lgbt:id,user_id,name,status',
-                'user.academic:id,user_id,school',
-                'course:id,name',
-            ])
+        return $this->listQuery($filters)
             ->latest('id')
             ->get();
+    }
+
+    /** Bairros que aparecem em inscrições, sem valores vazios e em ordem alfabética. */
+    public function availableBurghs(): Collection
+    {
+        return DB::table('users')
+            ->join('inscriptions', 'inscriptions.user_id', '=', 'users.id')
+            ->whereNotNull('users.burgh')
+            ->whereRaw("TRIM(users.burgh) <> ''")
+            ->distinct()
+            ->orderBy('users.burgh')
+            ->pluck('users.burgh');
+    }
+
+    /** Consulta da lista com apenas os campos e relações escolhidos. */
+    private function listQuery(array $filters): Builder
+    {
+        $allowed = array_keys(self::LIST_COLUMNS);
+        $columns = array_values(array_intersect($filters['columns'] ?? self::DEFAULT_LIST_COLUMNS, $allowed));
+        if ($columns === []) {
+            $columns = self::DEFAULT_LIST_COLUMNS;
+        }
+
+        $with = [];
+        $userFields = ['id'];
+
+        if (in_array('candidate', $columns, true)) {
+            $userFields[] = 'name';
+        }
+        if (in_array('gender', $columns, true)) {
+            $userFields[] = 'gender';
+        }
+        if (in_array('burgh', $columns, true)) {
+            $userFields[] = 'burgh';
+        }
+        if (in_array('social_name', $columns, true) || in_array('social_name_status', $columns, true)) {
+            $with[] = 'user.lgbt:id,user_id,name,status';
+        }
+        if (in_array('school', $columns, true)) {
+            $with[] = 'user.academic:id,user_id,school';
+        }
+        if (array_intersect(['pcd_status', 'pcd_condition', 'pcd_support'], $columns)) {
+            $with[] = 'user.pne:id,user_id,status,description,support';
+        }
+        if (in_array('course', $columns, true)) {
+            $with[] = 'course:id,name';
+        }
+        if (count($userFields) > 1 || count($with) > 0 && collect($with)->contains(fn ($relation) => str_starts_with($relation, 'user.'))) {
+            $with[] = 'user:' . implode(',', array_unique($userFields));
+        }
+
+        $query = $this->filteredQuery($filters)
+            ->select(['id', 'user_id', 'course_id']);
+
+        if ($with !== []) {
+            $query->with($with);
+        }
+
+        return $query;
     }
 
     // RELATÓRIO TIPO RESUMO
@@ -98,6 +166,7 @@ class ReportService
             'course'  => 'courses.name',
             'gender'  => 'users.gender',
             'school'  => 'academics.school',
+            'burgh'   => 'users.burgh',
             'process' => 'processes.year',
         ];
 

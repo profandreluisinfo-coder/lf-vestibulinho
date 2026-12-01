@@ -19,23 +19,36 @@ class ReportController extends Controller
     {
         $filters = $request->validate([
             'type'        => ['nullable', 'in:list,summary'],
-            'group_by'    => ['nullable', 'in:course,gender,school,process,course_gender'],
+            'group_by'    => ['nullable', 'in:course,gender,school,burgh,process,course_gender'],
             'course_id'   => ['nullable', 'exists:courses,id'],
             'gender'      => ['nullable', 'in:1,2,3,4'],
             'pcd'         => ['nullable', 'in:all,pending,accepted,rejected'],
             'social_name' => ['nullable', 'in:all,pending,accepted,rejected'],
             'school'      => ['nullable', 'string', 'max:100'],
+            'burgh'       => ['nullable', 'string', 'max:45'],
             'process_id'  => ['nullable', 'exists:processes,id'],
+            'columns_present' => ['nullable', 'in:1'],
+            'columns'     => ['nullable', 'array'],
+            'columns.*'   => ['string', 'in:' . implode(',', array_keys(ReportService::LIST_COLUMNS))],
         ]);
 
         $type = $filters['type'] ?? 'list';
+        $columns = isset($filters['columns_present'])
+            ? ($filters['columns'] ?? [])
+            : ($filters['columns'] ?? ReportService::DEFAULT_LIST_COLUMNS);
+        if ($type === 'list' && isset($filters['columns_present']) && $columns === []) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'columns' => 'Selecione ao menos uma coluna para gerar a lista.',
+            ]);
+        }
+        $filters['columns'] = $columns;
 
         $inscriptions = $type === 'list'
-            ? $service->candidatesListAll($filters)
+            ? $service->candidatesList($filters)
             : null;
 
         logger()->info('Relatório Geral - Diagnóstico', [
-            'registros' => $inscriptions?->count() ?? 0,
+            'registros' => $inscriptions?->total() ?? 0,
             'memoria_atual' => round(memory_get_usage(true) / 1024 / 1024, 2) . ' MB',
             'memoria_pico' => round(memory_get_peak_usage(true) / 1024 / 1024, 2) . ' MB',
         ]);
@@ -43,10 +56,13 @@ class ReportController extends Controller
         return view('admin.reports.general', [
             'type'         => $type,
             'groupBy'      => $filters['group_by'] ?? 'course',
-            'inscriptions' => $type === 'list' ? $service->candidatesList($filters) : null,
+            'listColumns'  => ReportService::LIST_COLUMNS,
+            'selectedColumns' => $columns,
+            'inscriptions' => $inscriptions,
             'summary'      => $type === 'summary' ? $service->summary($filters, $filters['group_by'] ?? 'course') : null,
             'courses'      => Course::orderBy('name')->get(),
             'processes'    => Process::orderByDesc('year')->get(),
+            'burghs'       => $service->availableBurghs(),
         ]);
     }
 
@@ -54,16 +70,29 @@ class ReportController extends Controller
     {
         $filters = $request->validate([
             'type'        => ['nullable', 'in:list,summary'],
-            'group_by'    => ['nullable', 'in:course,gender,school,process,course_gender'],
+            'group_by'    => ['nullable', 'in:course,gender,school,burgh,process,course_gender'],
             'course_id'   => ['nullable', 'exists:courses,id'],
             'gender'      => ['nullable', 'in:1,2,3,4'],
             'pcd'         => ['nullable', 'in:all,pending,accepted,rejected'],
             'social_name' => ['nullable', 'in:all,pending,accepted,rejected'],
             'school'      => ['nullable', 'string', 'max:100'],
+            'burgh'       => ['nullable', 'string', 'max:45'],
             'process_id'  => ['nullable', 'exists:processes,id'],
+            'columns_present' => ['nullable', 'in:1'],
+            'columns'     => ['nullable', 'array'],
+            'columns.*'   => ['string', 'in:' . implode(',', array_keys(ReportService::LIST_COLUMNS))],
         ]);
 
         $type = $filters['type'] ?? 'list';
+        $columns = isset($filters['columns_present'])
+            ? ($filters['columns'] ?? [])
+            : ($filters['columns'] ?? ReportService::DEFAULT_LIST_COLUMNS);
+        if ($type === 'list' && isset($filters['columns_present']) && $columns === []) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'columns' => 'Selecione ao menos uma coluna para gerar a lista.',
+            ]);
+        }
+        $filters['columns'] = $columns;
 
         $inscriptions = $type === 'list'
             ? $service->candidatesListAll($filters)
@@ -79,6 +108,7 @@ class ReportController extends Controller
         $pdf = Pdf::loadView('pdf.reports.general', [
             'type' => $type,
             'groupBy' => $filters['group_by'] ?? 'course',
+            'selectedColumns' => $columns,
             'selectedProcess' => !empty($filters['process_id'])
                 ? Process::find($filters['process_id'])
                 : null,

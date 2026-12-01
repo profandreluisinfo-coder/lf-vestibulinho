@@ -127,52 +127,62 @@
                 'accepted' => 'ACEITO',
                 'rejected' => 'REJEITADO',
             ];
-
-            $temNomeSocial = $inscriptions->contains(fn($i) => filled($i->user->lgbt?->name));
-            $temPcd = $inscriptions->contains(fn($i) => filled($i->user->pne?->status));
         @endphp
 
         <table>
             <thead>
                 <tr>
-                    {{-- <th>Ano</th> --}}
-                    <th>Inscrição</th>
-                    <th>Candidato</th>
-                    <th>Gênero</th>
-                    @if ($temNomeSocial)
-                        <th>Nome Social</th>
-                        <th>Situação</th>
-                    @endif
-                    <th>Curso</th>
-                    <th>Escola</th>
-                    @if ($temPcd)
-                        <th>PCD</th>
-                        <th>Condição</th>
-                        <th>Requer</th>
-                    @endif
+                    @foreach ($selectedColumns as $column)
+                        <th>{{ \App\Services\ReportService::LIST_COLUMNS[$column] }}</th>
+                    @endforeach
                 </tr>
             </thead>
             <tbody>
-                @foreach ($inscriptions as $inscription)
-                {{-- @foreach ($inscriptions->take(800) as $inscription) --}}
+                @forelse ($inscriptions as $inscription)
                     <tr>
-                        {{-- <td>{{ $inscription->process->year }}</td> --}}
-                        <td>{{ $inscription->id }}</td>
-                        <td>{{ $inscription->user->name }}</td>
-                        <td>{{ $inscription->user->gender }}</td>
-                        @if ($temNomeSocial)
-                            <td>{{ $inscription->user->lgbt?->name ?? '—' }}</td>
-                            <td>{{ $statusLabels[$inscription->user->lgbt?->status] ?? '—' }}</td>
-                        @endif
-                        <td>{{ $inscription->course->name }}</td>
-                        <td>{{ $inscription->user->academic?->school ?? '—' }}</td>
-                        @if ($temPcd)
-                            <td>{{ $statusLabels[$inscription->user->pne?->status] ?? '—' }}</td>
-                            <td>{{ $inscription->user->pne?->description ?? '—' }}</td>
-                            <td>{{ $inscription->user->pne?->support ?? '—' }}</td>
-                        @endif
+                        @foreach ($selectedColumns as $column)
+                            @switch($column)
+                                @case('registration')
+                                    <td>{{ $inscription->id }}</td>
+                                @break
+                                @case('candidate')
+                                    <td>{{ $inscription->user->name }}</td>
+                                @break
+                                @case('gender')
+                                    <td>{{ $inscription->user->gender }}</td>
+                                @break
+                                @case('social_name')
+                                    <td>{{ $inscription->user->lgbt?->name ?? '—' }}</td>
+                                @break
+                                @case('social_name_status')
+                                    <td>{{ $statusLabels[$inscription->user->lgbt?->status] ?? '—' }}</td>
+                                @break
+                                @case('course')
+                                    <td>{{ $inscription->course->name }}</td>
+                                @break
+                                @case('school')
+                                    <td>{{ $inscription->user->academic?->school ?? '—' }}</td>
+                                @break
+                                @case('burgh')
+                                    <td>{{ $inscription->user->burgh ?? '—' }}</td>
+                                @break
+                                @case('pcd_status')
+                                    <td>{{ $statusLabels[$inscription->user->pne?->status] ?? '—' }}</td>
+                                @break
+                                @case('pcd_condition')
+                                    <td>{{ $inscription->user->pne?->description ?? '—' }}</td>
+                                @break
+                                @case('pcd_support')
+                                    <td>{{ $inscription->user->pne?->support ?? '—' }}</td>
+                                @break
+                            @endswitch
+                        @endforeach
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="{{ max(count($selectedColumns), 1) }}">Nenhum candidato encontrado.</td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
 
