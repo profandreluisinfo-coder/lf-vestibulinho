@@ -57,16 +57,14 @@
                                 </form>
                                 <!-- Editar -->
                                 <a href="{{ route('admin.location.edit', $local->id) }}"
-                                    class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top"
-                                    data-bs-title="Editar local" aria-label="Editar local">
-                                    <i class="bi bi-pencil"></i>
+                                    class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil"></i> Editar
                                 </a>
                                 <!-- Botão de excluir -->
                                 <button type="button" title="Excluir"
                                     onclick="confirmLocationDelete({{ $local->id }}, '{{ addslashes($local->name) }}')"
-                                    class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" data-bs-placement="top"
-                                    data-bs-title="Excluir local" aria-label="Excluir local">
-                                    <i class="bi bi-trash"></i>
+                                    class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i> Excluir
                                 </button>
                             </td>
                         </tr>

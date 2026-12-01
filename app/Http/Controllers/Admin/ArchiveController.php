@@ -28,9 +28,9 @@ class ArchiveController extends Controller
     public function index(): View
     {
         // Obter todos os arquivos de prova
-        $files = Archive::orderBy('year', 'desc')->paginate(10);
+        $archives = Archive::orderBy('year', 'desc')->paginate(10);
 
-        return view('admin.archives.index', compact('files'));
+        return view('admin.archives.index', compact('archives'));
     }
     
     /**
@@ -194,10 +194,8 @@ class ArchiveController extends Controller
      * @param int $id ID do arquivo de prova a ser excluído.
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function destroy($id): RedirectResponse
+    public function destroy(Archive $archive): RedirectResponse
     {
-        $archive = Archive::findOrFail($id);
-
         Storage::disk('public')->delete($archive->file);
 
         if ($archive->answer?->file) {
@@ -206,7 +204,7 @@ class ArchiveController extends Controller
 
         $archive->delete();
 
-        return redirect()->back()->with('success', 'Arquivo excluido com sucesso!');
+        return alertSuccess('Arquivo excluido com sucesso!');
     }
 
     /**
@@ -223,6 +221,6 @@ class ArchiveController extends Controller
         $archive->status = !$archive->status;
         $archive->save();
 
-        return redirect()->back()->with('success', 'Alterado com sucesso!');
+        return alertSuccess('Alterado com sucesso!');
     }
 }

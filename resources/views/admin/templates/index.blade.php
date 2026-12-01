@@ -68,27 +68,23 @@
                                 </form>
                                 <button type="button"
                                     class="btn btn-sm btn-outline-{{ $template->status === 'active' ? 'warning' : 'success' }}"
-                                    data-bs-toggle="tooltip"
-                                    data-bs-placement="top"
-                                    data-bs-title="{{ $template->status ? 'Desativar' : 'Ativar' }}"
                                     onclick="confirmFilePublish({{ $template->id }}, 'Modelo {{ $template->id }} - Nome Social')"
                                     aria-label="{{ $template->status === 'active' ? 'Desativar' : 'Ativar' }}">
-                                    <i class="bi bi-{{ $template->status === 'active' ? 'eye-slash' : 'eye' }}"></i>
+                                    <i class="bi bi-{{ $template->status === 'active' ? 'eye-slash' : 'eye' }}"></i> 
+                                    {{ $template->status === 'active' ? 'Desativar' : 'Ativar' }}
                                 </button>
                                 {{-- Botão de Editar --}}
                                 <a href="{{ route('admin.templates.edit', ['template' => $template]) }}"
-                                    class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-placement="top"
-                                    data-bs-title="Editar" aria-label="Editar">
-                                    <i class="bi bi-pencil"></i>
+                                    class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil"></i> Editar
                                 </a>
                                 {{-- Botão de Excluir --}}
                                 <form id="delete-template-form-{{ $template->id }}" action="{{ route('admin.templates.destroy', ['template' => $template]) }}" method="post">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip"
-                                        data-bs-placement="top" data-bs-title="Excluir" aria-label="Excluir"
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
                                         onclick="confirmTemplateDelete({{ $template->id }}, 'Modelo {{ $template->id }} - Nome Social')">
-                                        <i class="bi bi-trash"></i>
+                                        <i class="bi bi-trash"></i> Excluir
                                     </button>
                                 </form>
                             </td>

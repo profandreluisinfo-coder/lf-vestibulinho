@@ -64,7 +64,7 @@
                                         @method('DELETE')
                                     </form>
 
-                                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Excluir curso" aria-label="Excluir curso"
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
                                         onclick="confirmCourseDelete(
                                     {{ $course->id }},
                                     {{ Js::from($course->name) }}
