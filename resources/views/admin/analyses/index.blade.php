@@ -105,7 +105,9 @@
                 <div>
                     <h4>{{ $ui['heading'] }}</h4>
                     <span>
-                        {{ $ui['caption'] }}
+                        {{-- {{ $ui['caption'] }} --}}
+                        {{ $users->total() }}
+                        {{ $users->total() === 1 ? 'registro encontrado' : 'registros encontrados' }}
                     </span>
                 </div>
             </div>

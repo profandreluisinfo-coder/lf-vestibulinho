@@ -41,7 +41,7 @@ class AnalyseController extends Controller
      * @param  AnalysisType  $type  Tipo de análise (PcD / Nome Social)
      * @return Collection  Usuários com inscrição e com a relação informada, já com tudo que a view usa.
      */
-    private function candidatesWith(AnalysisType $type): Collection
+    private function candidatesWith(AnalysisType $type)
     {
         $relation = $type->relation();
 
@@ -53,7 +53,7 @@ class AnalyseController extends Controller
                 'lgbt', // a view de PcD mostra o nome social quando deferido
                 'appeals' => fn($query) => $query->where('type', $relation),
             ])
-            ->get();
+            ->paginate(10);
     }
 
     public function showAccept(AnalysisType $type, User $user): View|RedirectResponse
