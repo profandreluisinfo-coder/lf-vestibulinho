@@ -173,6 +173,38 @@
     color: var(--teal);
 }
 
+.posts-load-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.posts-load-more {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 2.9rem;
+    padding: .7rem 1.25rem;
+    border: 1px solid rgba(0, 168, 150, .3);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--teal);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, opacity .2s ease;
+}
+
+.posts-load-more:hover,
+.posts-load-more:focus-visible {
+    background: var(--teal);
+    color: var(--white);
+}
+
+.posts-load-more.is-loading {
+    opacity: .7;
+    pointer-events: none;
+}
+
 .fa-empty {
     display: flex;
     flex-direction: column;

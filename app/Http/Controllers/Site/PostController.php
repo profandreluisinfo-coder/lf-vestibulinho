@@ -13,7 +13,8 @@ class PostController extends Controller
             ->with('category')
             ->when($type, fn($query) => $query->type($type))
             ->latest('published_at')
-            ->paginate(10);
+            ->orderByDesc('id')
+            ->simplePaginate(10);
 
         return view('site.posts.index', compact('posts', 'type'));
     }

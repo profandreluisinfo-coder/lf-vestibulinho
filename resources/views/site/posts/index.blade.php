@@ -110,57 +110,15 @@
                             {{ $mensagemVazia }}
                         </div>
                     @else
-                        <div class="posts-list">
-                            @foreach ($posts as $post)
-                                @php
-                                    // O "?" evita erro se o post não tiver categoria
-                                    $categoriaTipo = $post->category?->type ?? 'info';
-                                    $icone = $iconeMap[$categoriaTipo] ?? 'bi-megaphone-fill';
-                                    $label = $labelMap[$categoriaTipo] ?? 'Aviso';
-                                @endphp
-
-                                <a href="{{ route('site.posts.show', $post->slug) }}"
-                                    class="posts-item delay-{{ ($loop->index % 4) + 1 }}">
-
-                                    @if (filled($post->image))
-                                        <div class="posts-cover">
-                                            <img src="{{ Storage::url($post->image) }}" alt="Capa: {{ $post->title }}" loading="lazy"
-                                                onerror="this.remove(); const fallback = this.parentElement.querySelector('.posts-cover-fallback'); if (fallback) { fallback.classList.remove('d-none'); }">
-                                            <div class="posts-cover-fallback type-{{ $categoriaTipo }} d-none" aria-hidden="true">
-                                                <i class="bi {{ $icone }}"></i>
-                                            </div>
-                                        </div>
-                                    @else
-                                        <div class="posts-icon type-{{ $categoriaTipo }}" aria-hidden="true">
-                                            <i class="bi {{ $icone }}"></i>
-                                        </div>
-                                    @endif
-
-                                    <div class="posts-body">
-                                        <div class="posts-titulo">{{ $post->title }}</div>
-
-                                        @if (!empty($post->resume))
-                                            <div class="posts-resume">{!! $post->resume !!}</div>
-                                        @endif
-
-                                        <div class="posts-meta">
-                                            <span class="posts-data">
-                                                <i class="bi bi-calendar3 me-1"></i>
-                                                {{ $post->published_at?->format('d/m/Y') ?? $post->created_at->format('d/m/Y') }}
-                                            </span>
-                                            <span class="posts-badge badge-{{ $categoriaTipo }}">
-                                                {{ $label }}
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <i class="bi bi-arrow-right posts-arrow"></i>
-                                </a>
-                            @endforeach
+                        <div class="posts-list" id="posts-list">
+                            @include('site.posts._items', ['items' => $posts])
                         </div>
 
-                        @if ($posts->hasPages())
-                            <div class="mt-4 d-flex justify-content-center">
-                                {{ $posts->links() }}
+                        @if ($posts->hasMorePages())
+                            <div class="posts-load-more-wrap">
+                                <a class="posts-load-more" data-post-load-more href="{{ $posts->nextPageUrl() }}">
+                                    Carregar mais publicações
+                                </a>
                             </div>
                         @endif
                     @endif
@@ -170,3 +128,7 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('assets/js/site/posts/infinite-scroll.js') }}" defer></script>
+@endpush
