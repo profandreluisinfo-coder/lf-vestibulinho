@@ -8,7 +8,7 @@
             </div>
             <div>
                 <span class="school text-white">EM Dr Leandro Franceschini</span>
-                <span class="sub text-white">Vestibulinho</span>
+                <span class="sub text-white">Portal do Vestibulinho</span>
             </div>
         </a>
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
