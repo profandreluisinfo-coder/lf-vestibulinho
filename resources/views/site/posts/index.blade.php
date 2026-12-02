@@ -87,7 +87,7 @@
     <section class="section-posts">
         <div class="container">
             <div class="row mb-4">
-                <div class="col-12 reveal">
+                <div class="col-12">
                     <div class="fa-header-accent">
                         <i class="bi bi-megaphone-fill"></i>
                         {{ $titulo }}
@@ -102,7 +102,7 @@
             </div>
 
             <div class="row">
-                <div class="col-12 reveal">
+                <div class="col-12">
 
                     @if ($posts->isEmpty())
                         <div class="fa-empty">
