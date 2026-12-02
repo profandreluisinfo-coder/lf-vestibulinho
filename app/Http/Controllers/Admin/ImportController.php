@@ -31,11 +31,15 @@ class ImportController extends Controller
      * Exibe a lista de classificação do processo atual no painel administrativo.
      * 
      * @param Request $request
-     * @return View
+     * @return View|RedirectResponse
      */
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
-        $process = Process::current() ?? abort(404);
+        $process = Process::current();
+
+        if (!$process) {
+            return alertError('Não existe um processo seletivo cadastrado no momento.');
+        }
 
         $publicationStates = Result::query()
             ->whereHas('inscription', fn ($query) => $query->forProcess($process->id))

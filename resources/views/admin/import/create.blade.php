@@ -26,7 +26,12 @@
             </div>
         </div>
         @if (!$process)
-            <div class="alert alert-info">Nenhum processo seletivo está cadastrado no momento.</div>
+            <div class="text-center text-muted py-5">
+                <i class="bi bi-inbox fs-1 d-block mb-2" aria-hidden="true"></i>
+                <p class="mb-0">
+                    Não existe um processo seletivo cadastrado no momento.
+                </p>
+            </div>
         @else
             <div class="progress mb-3 d-none" id="progress-wrapper">
                 <div class="progress-bar progress-bar-striped progress-bar-animated" id="progress-bar" role="progressbar"

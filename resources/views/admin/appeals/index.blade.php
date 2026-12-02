@@ -72,79 +72,79 @@
             </div>
         </form>
 
-        <table class="table table-striped">
-            <thead class="table-success">
-                <tr>
-                    <th scope="col" class="text-center">Protocolo</th>
-                    <th scope="col" class="text-center">Inscrição</th>
-                    <th scope="col">Candidato</th>
-                    <th scope="col" class="text-center">Tipo</th>
-                    <th scope="col" class="text-center">Situação</th>
-                    <th scope="col">Decisão</th>
-                    <th scope="col">Ação</th>
-                </tr>
-            </thead>
-            <tbody class="table-group-divider">
-                @forelse ($appeals as $appeal)
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="table-success">
                     <tr>
-                        <th scope="row" class="text-center">{{ $appeal->protocol }}</th>
-                        <td class="text-center">{{ $appeal->user->inscription?->id }}</td>
-                        <td>
-                            @if ($appeal->user->lgbt && $appeal->user->lgbt->status === 'accepted')
-                                {{ $appeal->user->lgbt->name }}
-                            @else
-                                {{ $appeal->user->name }}
-                            @endif
-                        </td>
-                        @php
-                            $isPne = $appeal->isPne();
-                        @endphp
-
-                        <td class="text-center">
-                            <i class="bi {{ $isPne ? 'bi-universal-access' : 'bi-gender-trans' }}" title="Descrição"
-                                data-bs-toggle="popover" data-bs-trigger="hover"
-                                data-bs-content="{{ $isPne ? 'PCD' : 'LGBTQIA+' }}">
-                            </i>
-                        </td>
-                        <td class="text-center">
-                            <span class="badge {{ $appeal->badgeClass() }}">{{ $appeal->statusLabel() }}</span>
-                        </td>
-                        <td class="text-center">
-                            @if ($appeal->decided_at)
-                                {{ $appeal->decided_at->format('d/m/Y H:i') }}
-                                <br>
-                                <small class="text-muted">{{ $appeal->decider?->name }}</small>
-                            @else
-                                -
-                            @endif
-                        </td>
-                        <td class="text-center">
-                            <a href="{{ route('admin.appeals.pdf', $appeal) }}" target="_blank"
-                                class="btn btn-sm btn-outline-primary">
-                                <i class="bi bi-printer"></i> Imprimir
-                            </a>
-                            @if ($appeal->isPending())
-                                <a href="{{ route('admin.appeals.show', $appeal) }}" class="btn btn-sm btn-success"
-                                    title="Analisar recurso">
-                                    <i class="bi bi-search"></i> Analisar
-                                </a>
-                            @else
-                                <a href="{{ route('admin.appeals.show', $appeal) }}" class="btn btn-sm btn-outline-primary"
-                                    title="Visualizar recurso">
-                                    <i class="bi bi-eye"></i> Visualizar
-                                </a>
-                            @endif
-                        </td>
+                        <th scope="col" class="text-center">Protocolo</th>
+                        <th scope="col" class="text-center">Inscrição</th>
+                        <th scope="col">Candidato</th>
+                        <th scope="col" class="text-center">Tipo</th>
+                        <th scope="col" class="text-center">Situação</th>
+                        <th scope="col">Decisão</th>
+                        <th scope="col">Ação</th>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="7" class="text-center">Nenhum recurso encontrado</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="table-group-divider">
+                    @forelse ($appeals as $appeal)
+                        <tr>
+                            <th scope="row" class="text-center">{{ $appeal->protocol }}</th>
+                            <td class="text-center">{{ $appeal->user->inscription?->id }}</td>
+                            <td>
+                                @if ($appeal->user->lgbt && $appeal->user->lgbt->status === 'accepted')
+                                    {{ $appeal->user->lgbt->name }}
+                                @else
+                                    {{ $appeal->user->name }}
+                                @endif
+                            </td>
+                            @php
+                                $isPne = $appeal->isPne();
+                            @endphp
 
-        {{ $appeals->links() }}
+                            <td class="text-center">
+                                <i class="bi {{ $isPne ? 'bi-universal-access' : 'bi-gender-trans' }}" title="Descrição"
+                                    data-bs-toggle="popover" data-bs-trigger="hover"
+                                    data-bs-content="{{ $isPne ? 'PCD' : 'LGBTQIA+' }}">
+                                </i>
+                            </td>
+                            <td class="text-center">
+                                <span class="badge {{ $appeal->badgeClass() }}">{{ $appeal->statusLabel() }}</span>
+                            </td>
+                            <td class="text-center">
+                                @if ($appeal->decided_at)
+                                    {{ $appeal->decided_at->format('d/m/Y H:i') }}
+                                    <br>
+                                    <small class="text-muted">{{ $appeal->decider?->name }}</small>
+                                @else
+                                    -
+                                @endif
+                            </td>
+                            <td class="text-center">
+                                <a href="{{ route('admin.appeals.pdf', $appeal) }}" target="_blank"
+                                    class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-printer"></i> Imprimir
+                                </a>
+                                @if ($appeal->isPending())
+                                    <a href="{{ route('admin.appeals.show', $appeal) }}" class="btn btn-sm btn-success"
+                                        title="Analisar recurso">
+                                        <i class="bi bi-search"></i> Analisar
+                                    </a>
+                                @else
+                                    <a href="{{ route('admin.appeals.show', $appeal) }}" class="btn btn-sm btn-outline-primary"
+                                        title="Visualizar recurso">
+                                        <i class="bi bi-eye"></i> Visualizar
+                                    </a>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="text-center">Nenhum recurso encontrado</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 
 @endsection

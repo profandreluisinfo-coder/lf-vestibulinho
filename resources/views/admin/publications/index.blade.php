@@ -2,17 +2,29 @@
 
 @section('page-title', 'Publicações')
 
+@section('breadcrumb')
+    @include('partials.admin.breadcrumb', [
+        'items' => [
+            ['label' => 'Início', 'url' => route('admin.index')],
+            ['label' => 'Publicações'],
+        ]
+    ])
+@endsection
+
 @section('content')
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <div>
-                <h5 class="mb-1">📢 Publicações</h5>
-                <p class="text-muted small mb-0">
-                    Libere ou oculte as listas da página pública de Publicações. Listas ocultas aparecem como
-                    "Em breve" para o candidato.
-                </p>
+        <div class="page-header">
+            <div class="page-header-title">
+                <div class="icon-wrap">
+                    <i class="bi bi-book"></i>
+                </div>
+                <div>
+                    <h4>Cursos</h4>
+                    <span>
+                        Libere ou oculte as listas da página pública de Publicações. Listas ocultas aparecem como "Em breve" para o candidato.
+                    </span>
+                </div>
             </div>
-
             @if (Route::has('site.publications.index'))
                 <a href="{{ route('site.publications.index') }}" target="_blank" rel="noopener"
                     class="btn btn-outline-primary btn-sm">
@@ -20,7 +32,7 @@
                 </a>
             @endif
         </div>
-
+        
         <div class="alert alert-warning small" role="alert">
             <i class="bi bi-exclamation-triangle me-1"></i>
             Depois de liberada, a lista acompanha as análises <strong>em tempo real</strong>: se você deferir ou

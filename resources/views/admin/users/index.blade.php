@@ -54,7 +54,7 @@
                 </thead>
                 <tbody class="table-group-divider">
                     @forelse ($users as $user)
-                        <tr>
+                        <tr data-email-verified="{{ $user->email_verified_at ? '1' : '0' }}">
                             <th scope="row">
                                 {{ $user?->email }}
                             </th>
@@ -94,7 +94,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5">Nenhum registro encontrado</td>
+                            <td colspan="5" class="text-center">Nenhum registro encontrado</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -124,7 +124,16 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            $('#subscribers').DataTable({
+            $.fn.dataTable.ext.search.push(function(settings, data, dataIndex) {
+                if (settings.nTable.id !== 'subscribers' || !$('#filterVerified').prop('checked')) {
+                    return true;
+                }
+
+                const row = settings.aoData[dataIndex].nTr;
+                return $(row).data('email-verified') === 1;
+            });
+
+            const subscribersTable = $('#subscribers').DataTable({
                 language: {
                     url: 'https://cdn.datatables.net/plug-ins/1.13.4/i18n/pt-BR.json'
                 },
@@ -165,6 +174,10 @@
                 ordering: true,
                 info: true,
                 dom: 'lBfrtip'
+            });
+
+            $('#filterVerified').on('change', function() {
+                subscribersTable.draw();
             });
         });
     </script>

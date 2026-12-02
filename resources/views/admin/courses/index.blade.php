@@ -3,10 +3,12 @@
 @section('page-title', 'Cursos')
 
 @section('breadcrumb')
-    @include('partials.admin.breadcrumb', ['items' => [
-        ['label' => 'Início', 'url' => route('admin.index')],
-        ['label' => 'Cursos'],
-    ]])
+    @include('partials.admin.breadcrumb', [
+        'items' => [
+            ['label' => 'Início', 'url' => route('admin.index')],
+            ['label' => 'Cursos'],
+        ]
+    ])
 @endsection
 
 @section('content')

@@ -34,36 +34,12 @@
                     enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
-
-                    {{-- Ano do processo seletivo --}}
-                    <div class="form-group mb-3">
-                        <label for="process_id" class="form-label required">Processo Seletivo</label>
-                        <select name="process_id" id="process_id"
-                            class="form-control @error('process_id') is-invalid @enderror"
-                            aria-label="Selecione o processo seletivo">
-                            <option value="">Selecione o processo...</option>
-                            @foreach ($vests as $vest)
-                                <option value="{{ $vest->id }}"
-                                    {{ old('process_id', $template->process_id) == $vest->id ? 'selected' : '' }}>
-                                    Vestibulinho {{ $vest->year }}
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('process_id')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-
                     {{-- Arquivo relacionado --}}
-                    <div class="form-group mb-3">
+                    <div class="form-group mb-2">
                         <label for="file" class="form-label required">Arquivo do modelo</label>
                         <div class="d-flex align-items-center gap-3">
                             <input type="file" name="file" class="form-control @error('file') is-invalid @enderror"
-                                id="file" aria-label="Selecione o arquivo do modelo">
-                            <a href="{{ Storage::disk('public')->url($template->file_path) }}" target="_blank"
-                                class="text-decoration-none text-nowrap"><i class="bi bi-eye"></i> Arquivo atual</a>
+                                id="file" aria-label="Selecione o arquivo do modelo">                            
                         </div>
                         @error('file')
                             <div class="invalid-feedback">
@@ -71,8 +47,10 @@
                             </div>
                         @enderror
                     </div>
+                    <a href="{{ Storage::disk('public')->url($template->file_path) }}" target="_blank"
+                        class="text-decoration-none float-end"><i class="bi bi-eye"></i> Arquivo atual</a>
 
-                    <div>
+                    <div class="mt-3">
                         <button type="submit" class="btn btn-success btn-sm">
                             <i class="bi bi-check-lg"></i>Salvar
                         </button>

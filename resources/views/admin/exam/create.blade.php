@@ -1,20 +1,32 @@
 @extends('layouts.admin')
 
-@section('page-title', 'Agendamento de Prova')
+@section('page-title', 'Alocar Candidatos')
+
+@section('breadcrumb')
+    @include('partials.admin.breadcrumb', [
+        'items' => [
+            ['label' => 'Início', 'url' => route('admin.index')], 
+            ['label' => 'Alocar Candidatos']
+        ],
+    ])
+@endsection
 
 @section('content')
 
     <div class="container">
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-calendar2-week text-muted"></i>
-                <h6 class="mb-0 text-muted fw-normal">Alocar Candidatos</h6>
+        <div class="page-header">
+            <div class="page-header-title">
+                <div class="icon-wrap">
+                    <i class="bi bi-calendar2-week"></i>
+                </div>
+                <div>
+                    <h4>Alocar Candidatos</h4>
+                    <span>
+                        Defina o número de candidatos por sala e se deseja dividir os locais
+                    </span>
+                </div>
             </div>
-
-            {{-- <a href="{{ route('admin.exam.show') }}" class="btn btn-primary btn-sm">
-                <i class="bi bi-search"></i>Visualizar Alocação
-            </a> --}}
         </div>
 
         @if (session('success'))
@@ -71,11 +83,6 @@
             <button type="submit" class="btn btn-success btn-sm">
                 <i class="bi bi-check-lg"></i>Salvar
             </button>
-
-            <a href="{{ route('admin.exam.show') }}" class="btn btn-outline-secondary btn-sm">
-                <i class="bi bi-arrow-left me-1"></i>
-                Voltar
-            </a>
         </form>
 
     </div>

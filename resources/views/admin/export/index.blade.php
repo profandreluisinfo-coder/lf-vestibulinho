@@ -4,12 +4,29 @@
 
 @section('breadcrumb')
     @include('partials.admin.breadcrumb', [
-        'items' => [['label' => 'Início', 'url' => route('admin.index')], ['label' => 'Planilha de Notas']],
+        'items' => [
+            ['label' => 'Início', 'url' => route('admin.index')],
+            ['label' => 'Planilha de Notas'],
+        ],
     ])
 @endsection
 
 @section('content')
     <div class="container">
+
+        <div class="page-header">
+            <div class="page-header-title">
+                <div class="icon-wrap">
+                    <i class="bi bi-file-earmark-spreadsheet"></i>
+                </div>
+                <div>
+                    <h4>Planilha de Notas</h4>
+                    <span>
+                        Gere a planilha de notas em formato Excel
+                    </span>
+                </div>
+            </div>
+        </div>
 
         @if ($appealsPeriodOpen)
             <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">

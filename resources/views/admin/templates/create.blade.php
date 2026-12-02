@@ -33,26 +33,6 @@
                 <form id="form-file" action="{{ route('admin.templates.store') }}" method="POST"
                     enctype="multipart/form-data">
                     @csrf
-
-                    {{-- Ano do processo seletivo --}}
-                    <div class="form-group mb-3">
-                        <label for="process_id" class="form-label required">Processo Seletivo</label>
-                        <select name="process_id" id="process_id"
-                            class="form-control @error('process_id') is-invalid @enderror" aria-label="Processo Seletivo">
-                            <option value="">...</option>
-                            @foreach ($vests as $vest)
-                                <option value="{{ $vest->id }}" {{ old('process_id') == $vest->id ? 'selected' : '' }}>
-                                    Vestibulinho {{ $vest->year }}
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('process_id')
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-
                     {{-- Arquivo relacionado --}}
                     <div class="form-group mb-3">
                         <label for="file" class="form-label required">Selecione o arquivo</label>

@@ -49,14 +49,16 @@ Route::prefix('gestao')
         Route::prefix('inscricoes')
             ->name('inscriptions.')
             ->group(function () {
-                Route::get('inscricoes', [InscriptionController::class, 'index'])
+                Route::get('candidaatos', [InscriptionController::class, 'index'])
                     ->name('index');
                 Route::post('inscriptions/data', [InscriptionController::class, 'getData'])
                     ->name('get.data');
                 Route::get('detalhes/{user}', [InscriptionController::class, 'show'])
                     ->name('show');
-                Route::get('editar/{user}', [InscriptionController::class, 'edit'])->name('edit');
-                Route::put('editar/{user}', [InscriptionController::class, 'update'])->name('update');
+                Route::get('editar/{user}', [InscriptionController::class, 'edit'])
+                    ->name('edit');
+                Route::put('editar/{user}', [InscriptionController::class, 'update'])
+                    ->name('update');
                 Route::get('relatorio', [InscriptionController::class, 'pdf'])
                     ->name('pdf');
             });

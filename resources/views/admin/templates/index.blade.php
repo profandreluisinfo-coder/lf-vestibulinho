@@ -34,7 +34,6 @@
             <table class="table table-striped">
                 <thead class="table-success">
                     <tr>
-                        <th scope="col">Vestibulinho</th>
                         <th scope="col">Arquivo</th>
                         <th scope="col" class="text-center">Status</th>
                         <th scope="col">Ações</th>
@@ -44,9 +43,6 @@
 
                     @forelse($templates as $template)
                         <tr>
-                            <td>
-                                {{ $template->process?->year ?? 'Sem processo vinculado' }}
-                            </td>
                             <td>
                                 <a href="{{ Storage::url($template->file_path) }}" target="_blank">
                                     Modelo {{ $template->id }} - Nome Social <i class="bi bi-box-arrow-up-right ms-2"></i>
@@ -91,7 +87,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center">Nenhum modelo encontrado.</td>
+                            <td colspan="3" class="text-center">Nenhum modelo encontrado.</td>
                         </tr>
                     @endforelse
                 </tbody>
