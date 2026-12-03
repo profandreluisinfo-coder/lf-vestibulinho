@@ -49,10 +49,10 @@ class InscriptionController extends Controller
         $initials = $this->getInitials($name);
 
         return view('inscription.start', [
-            'user' => $user,
-            'displayName' => $displayName,
-            'initials' => $initials,
-            'template' => $template
+            'user'          => $user,
+            'displayName'   => $displayName,
+            'initials'      => $initials,
+            'template'      => $template
         ]);
     }
 

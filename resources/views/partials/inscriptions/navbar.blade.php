@@ -10,7 +10,12 @@
             </div>
             <div>
                 <span class="school text-white">EM Dr. Leandro Franceschini</span>
-                <span class="sub text-white">Vestibulinho {{ $process?->year }}</span>
+                <span class="sub text-white">
+                    Vestibulinho {{ $process?->year }}
+                    @if (Auth::user()->inscription()->exists())
+                        - Área do Candidato
+                    @endif
+                </span>
             </div>
         </a>
 

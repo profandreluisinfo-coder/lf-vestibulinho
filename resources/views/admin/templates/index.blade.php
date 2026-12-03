@@ -49,9 +49,9 @@
                                 </a>
                             </td>
                             <td class="text-center">
-                                <span class="status-pill {{ $template->status ? 'status-open' : 'status-closed' }}">
-                                    <i class="bi bi-{{ $template->status ? 'unlock' : 'lock' }}"></i>
-                                    {{ $template->status ? 'Ativo' : 'Inativo' }}
+                                <span class="status-pill {{ $template->status === 'active' ? 'status-open' : 'status-closed' }}">
+                                    <i class="bi bi-{{ $template->status === 'active' ? 'unlock' : 'lock' }}"></i>
+                                    {{ $template->status === 'active' ? 'Ativo' : 'Inativo' }}
                                 </span>
                             </td>
                             <td class="d-flex gap-2">
