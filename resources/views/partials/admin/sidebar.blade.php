@@ -75,7 +75,8 @@
             <div class="menu-item">
                 <a href="{{ route('admin.inscriptions.index') }}"
                     class="menu-link {{ request()->routeIs('admin.inscriptions.index') ? 'active' : '' }}">
-                    <i class="bi bi-person-lines-fill"></i> Inscrições
+                    <i class="bi bi-person-lines-fill"></i> 
+                    <span>Inscrições</span>
                 </a>
             </div>
             <!-- Gerenciar Análises -->
@@ -159,7 +160,8 @@
             <div class="menu-item">
                 <a href="{{ route('admin.charts.index') }}"
                     class="menu-link {{ request()->routeIs('admin.charts.index') ? 'active' : '' }}">
-                    <i class="bi bi-graph-up-arrow"></i> Gráficos
+                    <i class="bi bi-graph-up-arrow"></i> 
+                    <span>Gráficos</span>
                 </a>
             </div>
 
