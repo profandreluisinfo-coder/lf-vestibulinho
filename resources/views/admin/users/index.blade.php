@@ -138,29 +138,98 @@
                     url: 'https://cdn.datatables.net/plug-ins/1.13.4/i18n/pt-BR.json'
                 },
                 buttons: [
-                    "excel",
                     {
-                        extend: 'pdfHtml5',
-                        orientation: 'portrait',
-                        pageSize: 'A4',
+                        extend: 'excelHtml5',
                         exportOptions: {
-                            columns: ':visible'
-                        },
-                        customize: function (doc) {
-                            doc.content.forEach(function (item) {
-                                if (item.table) {
-                                    item.table.widths = Array(item.table.body[0].length + 1).join('*').split('');
-
-                                    item.table.body.forEach(function (row) {
-                                        row.forEach(function (cell) {
-                                            cell.alignment = 'center';
-                                        });
-                                    });
-                                }
-                            });
+                            columns: [0, 1, 2, 3],
+                            modifier: {
+                                search: 'applied',
+                                order: 'applied',
+                                page: 'all'
+                            }
                         }
                     },
-                    "print",
+                    {
+                        extend: 'pdfHtml5',
+                        orientation: 'landscape',
+                        pageSize: 'A4',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3],
+                            modifier: {
+                                search: 'applied',
+                                order: 'applied',
+                                page: 'all'
+                            }
+                        },
+                        title: 'Usuários cadastrados',
+                        messageTop: 'Relatório de usuários cadastrados',
+                        customize: function(doc) {
+                            doc.pageMargins = [28, 48, 28, 36];
+                            doc.defaultStyle.fontSize = 9;
+                            doc.styles.title = {
+                                fontSize: 16,
+                                bold: true,
+                                alignment: 'left',
+                                margin: [0, 0, 0, 8]
+                            };
+                            doc.styles.tableHeader = {
+                                bold: true,
+                                fontSize: 9,
+                                color: '#ffffff',
+                                fillColor: '#198754',
+                                alignment: 'left'
+                            };
+
+                            const table = doc.content.find(function(item) {
+                                return item.table;
+                            });
+
+                            if (table) {
+                                table.table.widths = ['40%', '18%', '21%', '21%'];
+                                table.layout = {
+                                    hLineColor: function() { return '#d9e2dc'; },
+                                    vLineColor: function() { return '#d9e2dc'; },
+                                    paddingLeft: function() { return 6; },
+                                    paddingRight: function() { return 6; },
+                                    paddingTop: function() { return 5; },
+                                    paddingBottom: function() { return 5; }
+                                };
+
+                                table.table.body.slice(1).forEach(function(row) {
+                                    row[0].alignment = 'left';
+                                    row.slice(1).forEach(function(cell) {
+                                        cell.alignment = 'center';
+                                    });
+                                });
+                            }
+                        }
+                    },
+                    {
+                        extend: 'print',
+                        title: 'Usuários cadastrados',
+                        messageTop: 'Relatório de usuários cadastrados',
+                        exportOptions: {
+                            columns: [0, 1, 2, 3],
+                            modifier: {
+                                search: 'applied',
+                                order: 'applied',
+                                page: 'all'
+                            }
+                        },
+                        customize: function(win) {
+                            $(win.document.head).append(`
+                                <style>
+                                    @page { size: landscape; margin: 12mm; }
+                                    body { font-family: Arial, sans-serif; color: #212529; }
+                                    h1 { font-size: 18pt; margin-bottom: 6pt; }
+                                    table { width: 100% !important; border-collapse: collapse !important; }
+                                    thead th { background: #198754 !important; color: #fff !important; }
+                                    th, td { border: 1px solid #d9e2dc !important; padding: 7px 8px !important; font-size: 9pt; }
+                                    tbody tr:nth-child(even) { background: #f3f7f4 !important; }
+                                </style>
+                            `);
+                        }
+                    },
                     "colvis"
                 ],
                 responsive: true,

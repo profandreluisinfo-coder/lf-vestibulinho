@@ -38,9 +38,9 @@
             <table id="subscribers" class="table table-striped">
                 <thead class="table-success">
                     <tr>
-                        <th class="text-center">Inscrição</th>
+                        <th>Inscrição</th>
                         <th>Candidato</th>
-                        <th class="text-center">CPF</th>
+                        <th>CPF</th>
                         <th>Ações</th>
                     </tr>
                 </thead>
@@ -84,7 +84,6 @@
                     columns: [{
                             data: 'inscription_id',
                             name: 'inscription_id',
-                            className: 'text-center',
                             render: function(data) {
                                 return '<strong>' + data + '</strong>';
                             }
@@ -95,8 +94,7 @@
                         },
                         {
                             data: 'cpf',
-                            name: 'cpf',
-                            className: 'text-center'
+                            name: 'cpf'
                         },
                         {
                             data: 'actions',
@@ -133,19 +131,87 @@
                             }
                         },
                         {
-                            extend: 'pdf',
+                            extend: 'pdfHtml5',
                             text: '<i class="bi bi-file-earmark-pdf me-1 text-white"></i> PDF',
                             className: 'btn btn-sm btn-danger',
+                            title: 'Candidatos inscritos',
+                            messageTop: 'Inscrições exibidas na página atual',
+                            orientation: 'landscape',
+                            pageSize: 'A4',
                             exportOptions: {
-                                columns: ':visible:not(.no-export)'
+                                columns: [0, 1, 2],
+                                modifier: {
+                                    page: 'current',
+                                    search: 'applied',
+                                    order: 'applied'
+                                }
+                            },
+                            customize: function(doc) {
+                                doc.pageMargins = [28, 48, 28, 36];
+                                doc.defaultStyle.fontSize = 9;
+                                doc.styles.title = {
+                                    fontSize: 16,
+                                    bold: true,
+                                    alignment: 'left',
+                                    margin: [0, 0, 0, 8]
+                                };
+                                doc.styles.tableHeader = {
+                                    bold: true,
+                                    fontSize: 9,
+                                    color: '#ffffff',
+                                    fillColor: '#198754',
+                                    alignment: 'left'
+                                };
+
+                                const table = doc.content.find(function(item) {
+                                    return item.table;
+                                });
+
+                                if (table) {
+                                    table.table.widths = ['15%', '60%', '25%'];
+                                    table.layout = {
+                                        hLineColor: function() { return '#d9e2dc'; },
+                                        vLineColor: function() { return '#d9e2dc'; },
+                                        paddingLeft: function() { return 6; },
+                                        paddingRight: function() { return 6; },
+                                        paddingTop: function() { return 5; },
+                                        paddingBottom: function() { return 5; }
+                                    };
+
+                                    table.table.body.slice(1).forEach(function(row) {
+                                        row[0].alignment = 'center';
+                                        row[1].alignment = 'left';
+                                        row[2].alignment = 'center';
+                                    });
+                                }
                             }
                         },
                         {
                             extend: 'print',
                             text: '<i class="bi bi-printer me-1 text-white"></i> Imprimir',
                             className: 'btn btn-sm btn-primary',
+                            title: 'Candidatos inscritos',
+                            messageTop: 'Inscrições exibidas na página atual',
                             exportOptions: {
-                                columns: ':visible:not(.no-export)'
+                                columns: [0, 1, 2],
+                                modifier: {
+                                    page: 'current',
+                                    search: 'applied',
+                                    order: 'applied'
+                                }
+                            },
+                            customize: function(win) {
+                                $(win.document.head).append(`
+                                    <style>
+                                        @page { size: landscape; margin: 12mm; }
+                                        body { font-family: Arial, sans-serif; color: #212529; }
+                                        h1 { font-size: 18pt; margin-bottom: 6pt; }
+                                        table { width: 100% !important; border-collapse: collapse !important; }
+                                        thead th { background: #198754 !important; color: #fff !important; }
+                                        th, td { border: 1px solid #d9e2dc !important; padding: 7px 8px !important; font-size: 9pt; }
+                                        tbody tr:nth-child(even) { background: #f3f7f4 !important; }
+                                    </style>
+                                `);
                             }
                         },
                         {
