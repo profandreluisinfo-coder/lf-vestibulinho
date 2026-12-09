@@ -144,7 +144,7 @@ class User extends Authenticatable
 
     public static function getWithoutInscription()
     {
-        return static::where('role', '!=', 'admin')->doesntHave('inscription')->paginate(100);
+        return static::where('role', '!=', 'admin')->doesntHave('inscription')->get();
     }
 
     public function hasConfirmedCall(): bool

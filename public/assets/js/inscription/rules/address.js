@@ -150,9 +150,4 @@ $(document).ready(function () {
             return false;
         }
     });
-
-    $("#inscription").on("invalid-form.validate", function () {
-        alert("Existem campos inválidos. Por favor, revise o formulário.");
-    });
-
 });

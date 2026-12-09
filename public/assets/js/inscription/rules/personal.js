@@ -88,14 +88,14 @@ $(function () {
     };
 
     // NOVO MÉTODO: Valida que a data de expedição não é anterior à data de nascimento
-    $.validator.addMethod("dataExpedicaoValida", function(value, element) {
+    $.validator.addMethod("dataExpedicaoValida", function (value, element) {
         if (!value) return true;
-        
+
         const dataExpedicao = new Date(value);
         const dataNascimento = new Date($('#birth').val());
-        
+
         if (!$('#birth').val()) return true;
-        
+
         return dataExpedicao >= dataNascimento;
     }, "* A data de expedição não pode ser anterior à data de nascimento");
 
@@ -236,24 +236,27 @@ $(function () {
 
             form.submit();
         },
+        errorElement: 'div',
         errorPlacement: (error, element) =>
-            error.addClass('invalid-feedback').appendTo(element.closest('.form-group')),
-        highlight: element => $(element).addClass('is-invalid'),
-        unhighlight: element => $(element).removeClass('is-invalid')
+            error
+                .addClass('invalid-feedback')
+                .attr('role', 'alert')
+                .appendTo(element.closest('.form-group')),
+        highlight: element =>
+            $(element).addClass('is-invalid').attr('aria-invalid', 'true'),
+        unhighlight: element =>
+            $(element).removeClass('is-invalid').removeAttr('aria-invalid')
     });
 
-    // ... resto do código ...
-
     // NOVOS LISTENERS PARA VALIDAÇÃO DINÂMICA
-    $('#birth').on('change', function() {
+    $('#birth').on('change', function () {
         if ($expedition.val()) {
             $expedition.valid();
         }
     });
 
-    $expedition.on('change', function() {
+    $expedition.on('change', function () {
         $(this).valid();
     });
 
-    // ... resto do código existente ...
 });

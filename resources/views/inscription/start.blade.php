@@ -18,28 +18,32 @@
 
     <div class="wrapper">
         <div class="important-info-box mb-3">
-            <div class="info-header">
-                <i class="bi bi-info-circle-fill"></i> Informações importantes
-            </div>
+            {{-- <div class="info-header">
+                <i class="bi bi-info-circle"></i> Informações importantes
+            </div> --}}
             <div class="info-content">
                 <div class="info-item">
-                    <span class="fw-bold">Antes de inscrever-se, leia com muito atenção as informações abaixo:</span>
+                    <span class="fw-bold">Prezado(a) candidato(a):</span>
+                </div>
+                <div class="info-item">
+                    <span>Antes de inscrever-se, leia com muita atenção as informações abaixo:</span>
                 </div>
                 <div class="info-item">
                     <i class="bi bi-check2-circle"></i>
                     <span>
-                        Consulte o
+                        Leia o
                         @if ($process && Storage::disk('public')->exists($process?->edital))
                             <a href="{{ Storage::url($process?->edital) }}" class="text-decoration-none"
                                 target="_blank">edital</a>
+                        @else
+                            edital
                         @endif do processo seletivo antes de iniciar.
                     </span>
                 </div>
                 <div class="info-item">
                     <i class="bi bi-check2-circle"></i>
                     <span>
-                        Candidatos transgêneros menores de idade que desejarem utilizar o nome social deverão anexar, no ato
-                        da inscrição, autorização assinada por seu responsável legal, conforme modelo disponibilizado pela
+                        Candidatos <strong>transgêneros</strong> menores de idade que desejarem utilizar o nome social deverão anexar, no ato da inscrição, autorização assinada por seu responsável legal, conforme modelo disponibilizado pela
                         instituição.<br>
                         @if ($template && Storage::disk('public')->exists($template->file_path))
                             <a href="{{ Storage::url($template->file_path) }}"

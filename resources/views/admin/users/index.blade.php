@@ -28,8 +28,8 @@
                 <div>
                     <h4>Usuários Cadastrados</h4>
                     <span>
-                        {{ $users->total() }}
-                        {{ $users->total() === 1 ? 'registro encontrado' : 'registros encontrados' }}
+                        {{ $users->count() }}
+                        {{ $users->count() === 1 ? 'registro encontrado' : 'registros encontrados' }}
                     </span>
                 </div>
             </div>

@@ -101,9 +101,4 @@ $(function () {
     $form.on("keypress", e => {
         if (e.which === 13) e.preventDefault();
     });
-
-    // Alerta em caso de erro na validação
-    $form.on("invalid-form.validate", () => {
-        alert("Existem campos inválidos. Por favor, revise o formulário.");
-    });
 });

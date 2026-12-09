@@ -250,9 +250,4 @@ $(document).ready(function () {
         }
     });
 
-    // Alerta ao tentar enviar com campos inválidos
-    $("#inscription").on("invalid-form.validate", function () {
-        alert("Existem campos inválidos. Por favor, revise o formulário.");
-    });
-
 });
