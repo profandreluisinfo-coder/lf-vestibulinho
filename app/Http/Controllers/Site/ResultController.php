@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\Course;
 use App\Models\Process;
 use App\Models\Result;
 use Illuminate\Support\Facades\Cache;
@@ -25,11 +26,12 @@ class ResultController extends Controller
     {
         $process = Process::cached();
         $released = (bool) $process?->isResultReleased();
+        $vacancies = Course::getVacancies();
  
         // Cache limpo em Process::booted (liberar ou retirar do ar salva o processo)
         $results = $released ? $this->classifiedResultsQuery($process?->id)->limit(50)->get() : collect();
  
-        return view('site.results.index', compact('released', 'results'));
+        return view('site.results.index', compact('released', 'results', 'vacancies'));
     }
 
     /** Carrega páginas adicionais da lista pública, sem expor dados antes da liberação. */

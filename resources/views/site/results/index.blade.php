@@ -1,5 +1,9 @@
 @extends('layouts.site')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('assets/css/site/results/table.css') }}?v={{ filemtime(public_path('assets/css/site/results/table.css')) }}">
+@endpush
+
 @section('content')
     <div class="container py-5">
 
@@ -26,7 +30,7 @@
             </p>
 
             {{-- ROTA: lista de não classificados --}}
-            <p class="small mb-3">
+            <p class="small text-danger fw-bold mb-3">
                 <a href="{{ route('site.results.eliminated') }}">
                     Ver candidatos não classificados <i class="bi bi-arrow-right ms-1"></i>
                 </a>
@@ -43,8 +47,13 @@
 
             <p id="results-count" class="small text-muted mb-2" aria-live="polite">Exibindo {{ $results->count() }} candidatos</p>
 
+            <p class="results-vacancy-legend small text-muted mb-2">
+                <span class="results-vacancy-swatch" aria-hidden="true"></span>
+                Faixa destacada: posições dentro das {{ $vacancies }} vagas disponíveis.
+            </p>
+
             <div class="table-responsive">
-                <table class="table table-hover table-sm align-middle" id="results-table">
+                <table class="table table-hover table-sm align-middle" id="results-table" data-vacancies="{{ $vacancies }}">
                     <thead class="table-light">
                         <tr>
                             <th class="text-center" style="width: 120px;">Posição</th>
@@ -54,7 +63,7 @@
                     </thead>
                     <tbody>
                         @foreach ($results as $result)
-                            <tr>
+                            <tr class="{{ (int) $result->ranking <= $vacancies ? 'within-vacancies' : '' }}">
                                 <td class="text-center">{{ $result->ranking }}º</td>
                                 <td class="text-center" data-inscription>{{ $result->inscription_id }}</td>
                                 <td class="text-center">{{ $result->score }}</td>
@@ -74,6 +83,10 @@
                 <button type="button" id="results-more" class="btn btn-outline-primary btn-sm" hidden>Carregar mais candidatos</button>
             </div>
             <div id="results-sentinel" aria-hidden="true"></div>
+            <button type="button" id="results-back-to-top" class="btn btn-primary results-back-to-top"
+                aria-label="Voltar ao início dos resultados" aria-controls="results-table">
+                <i class="bi bi-arrow-up me-1" aria-hidden="true"></i>Voltar ao início
+            </button>
 
             <script>
                 window.resultsMoreUrl = @json(route('site.results.more'));

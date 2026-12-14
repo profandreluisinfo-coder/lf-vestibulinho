@@ -20,12 +20,11 @@
         @else
 
             <p class="text-muted small mb-3">
-                Relação dos candidatos que não alcançaram a classificação, identificados apenas pelo número da
-                inscrição. Os candidatos não classificados estão eliminados do processo seletivo, conforme o edital.
+                Relação dos candidatos que não alcançaram a classificação. Os candidatos não classificados estão eliminados do processo seletivo, conforme o edital.
             </p>
 
             {{-- ROTA: lista de classificados --}}
-            <p class="small mb-3">
+            <p class="small text-success fw-semibold mb-3">
                 <a href="{{ route('site.results.index') }}">
                     <i class="bi bi-arrow-left me-1"></i>Ver candidatos classificados
                 </a>
@@ -49,7 +48,7 @@
 
                 <p class="text-muted small mb-2">{{ $numbers->count() }} inscrição(ões) não classificada(s).</p>
 
-                <ul class="list-unstyled d-flex flex-wrap gap-2" id="numbers">
+                <ul class="list-unstyled d-flex flex-wrap justify-content-around gap-2" id="numbers">
                     @foreach ($numbers as $number)
                         <li class="border rounded px-3 py-1 bg-light" data-inscription>{{ $number }}</li>
                     @endforeach

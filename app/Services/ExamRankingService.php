@@ -19,6 +19,7 @@ class ExamRankingService
      * - desempate pelo candidato de menor idade, isto é, nascimento mais recente (9.2);
      * - classificados = até 3x o total de vagas, mais todos que tiverem a mesma nota
      *   do último classificado dentro desse limite (9.1);
+     * - candidatos com nota zero nunca são classificados, mesmo dentro do limite;
      * - quem empata em nota E idade recebe a mesma posição (1, 2, 2, 4) e fica
      *   sinalizado no retorno, porque o edital não define o desempate seguinte.
      *
@@ -75,7 +76,8 @@ class ExamRankingService
                 $previousKey = $key;
             }
 
-            $isClassified = $cutoffScore === null || $result->score >= $cutoffScore;
+            $isClassified = $result->score > 0
+                && ($cutoffScore === null || $result->score >= $cutoffScore);
             $classified += $isClassified ? 1 : 0;
 
             $rows[] = [

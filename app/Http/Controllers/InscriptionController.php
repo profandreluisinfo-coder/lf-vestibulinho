@@ -90,7 +90,7 @@ class InscriptionController extends Controller
 
         if ($process?->isResultReleased() && $result?->ranking !== null) {
             $resultSummary = [
-                'vacancies'  => (int) $process?->courses()->sum('course_process.vacancies'),
+                'vacancies'  => (int) Course::sum('vacancies'),
                 'classified' => Result::where('classified', true)
                     ->whereHas('inscription', fn($q) => $q->forProcess($process?->id))
                     ->count(),

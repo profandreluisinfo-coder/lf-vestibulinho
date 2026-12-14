@@ -68,8 +68,10 @@ class ImportController extends Controller
         // Resumo do topo
         $stats = (clone $base)
             ->selectRaw('COUNT(*) as scored')
+            ->selectRaw('COALESCE(SUM(CASE WHEN results.score > 0 THEN 1 ELSE 0 END), 0) as eligible_count')
             // Alias diferente de "classified": o model Result converte essa coluna para boolean
             ->selectRaw('COALESCE(SUM(results.classified), 0) as classified_count')
+            ->selectRaw('COUNT(*) - COALESCE(SUM(results.classified), 0) as eliminated_count')
             ->selectRaw('MIN(CASE WHEN results.classified = 1 THEN results.score END) as cutoff')
             ->first();
 

@@ -1,6 +1,8 @@
 (() => {
     const input = document.getElementById('filter');
-    const body = document.querySelector('#results-table tbody');
+    const table = document.getElementById('results-table');
+    const body = table.querySelector('tbody');
+    const vacancies = Number(table.dataset.vacancies || 0);
     const count = document.getElementById('results-count');
     const loading = document.getElementById('results-loading');
     const end = document.getElementById('results-end');
@@ -8,6 +10,8 @@
     const errorMessage = document.getElementById('results-error');
     const sentinel = document.getElementById('results-sentinel');
     const moreButton = document.getElementById('results-more');
+    const backToTopButton = document.getElementById('results-back-to-top');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let offset = body.querySelectorAll('[data-inscription]').length;
     let hasMore = true;
     let busy = false;
@@ -16,6 +20,7 @@
 
     function rowHtml(item) {
         const row = document.createElement('tr');
+        if (Number(item.ranking) <= vacancies) row.classList.add('within-vacancies');
         [
             `${item.ranking}º`,
             String(item.inscription_id),
@@ -29,6 +34,16 @@
         });
         return row;
     }
+
+    function updateBackToTopButton() {
+        backToTopButton.classList.toggle('is-visible', window.scrollY > 500);
+    }
+
+    window.addEventListener('scroll', updateBackToTopButton, { passive: true });
+    updateBackToTopButton();
+    backToTopButton.addEventListener('click', () => {
+        table.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
 
     async function load(reset = false) {
         if ((busy && !reset) || (!hasMore && !reset)) return;

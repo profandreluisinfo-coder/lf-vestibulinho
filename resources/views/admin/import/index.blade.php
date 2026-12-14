@@ -93,7 +93,7 @@
         @else
             {{-- Resumo --}}
             <div class="row g-3 mb-4">
-                <div class="col-6 col-xl-3">
+                <div class="col-6 col-xl">
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body">
                             <div class="text-muted small">Candidatos com nota</div>
@@ -101,7 +101,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-6 col-xl-3">
+                <div class="col-6 col-xl">
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body">
                             <div class="text-muted small">Classificados</div>
@@ -114,23 +114,35 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-6 col-xl-3">
+                <div class="col-6 col-xl">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body d-flex flex-column align-items-start">
+                            <div class="text-muted small">Eliminados</div>
+                            <div class="fs-4 fw-semibold text-danger">{{ $stats->eliminated_count }}</div>
+                            <a href="{{ route('admin.import.index', array_filter(['situation' => 'eliminated', 'q' => $search], fn ($value) => $value !== null && $value !== '')) }}"
+                                class="btn btn-outline-danger btn-sm mt-auto">
+                                <i class="bi bi-filter me-1"></i>Ver eliminados
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl">
                     <div class="card border-0 shadow-sm h-100">
                         <div class="card-body">
                             <div class="text-muted small">Nota de corte</div>
-                            @if ($stats->scored > $limit)
+                            @if ($stats->eligible_count > $limit)
                                 <div class="fs-4 fw-semibold">{{ $stats->cutoff }}</div>
                                 <div class="text-muted small">Menor nota entre os classificados</div>
                             @else
                                 <div class="fs-4 fw-semibold">—</div>
                                 <div class="text-muted small">
-                                    Limite do edital não atingido: todos os candidatos com nota estão classificados.
+                                    Limite do edital não atingido: todos os candidatos com nota maior que zero estão classificados.
                                 </div>
                             @endif
                         </div>
                     </div>
                 </div>
-                <div class="col-6 col-xl-3">
+                <div class="col-6 col-xl">
                     <div class="card border-0 shadow-sm h-100 {{ $tied->isNotEmpty() ? 'border border-warning' : '' }}">
                         <div class="card-body">
                             <div class="text-muted small">Empates em nota e idade</div>
@@ -138,7 +150,7 @@
                                 {{ $tied->sum('total') }}
                             </div>
                             <div class="text-muted small">
-                                {{ $tied->isNotEmpty() ? 'Dividem a mesma posição; a comissão deve decidir.' : 'Nenhum empate a decidir.' }}
+                                {{ $tied->isNotEmpty() ? 'Dividem a mesma posição; o edital não define outro desempate.' : 'Nenhum empate.' }}
                             </div>
                         </div>
                     </div>
