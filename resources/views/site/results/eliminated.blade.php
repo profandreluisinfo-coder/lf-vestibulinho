@@ -1,5 +1,9 @@
 @extends('layouts.site')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('assets/css/site/results/eliminated.css') }}?v={{ filemtime(public_path('assets/css/site/results/eliminated.css')) }}">
+@endpush
+
 @section('content')
     <div class="container py-5">
 
@@ -50,7 +54,7 @@
 
                 <ul class="list-unstyled d-flex flex-wrap justify-content-around gap-2" id="numbers">
                     @foreach ($numbers as $number)
-                        <li class="border rounded px-3 py-1 bg-light" data-inscription>{{ $number }}</li>
+                        <li class="eliminated-inscription" data-inscription>{{ $number }}</li>
                     @endforeach
                 </ul>
 

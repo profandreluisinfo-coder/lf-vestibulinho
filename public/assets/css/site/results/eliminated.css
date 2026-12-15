@@ -1,0 +1,26 @@
+.eliminated-inscription {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease,
+        box-shadow 160ms ease, color 160ms ease;
+}
+
+.eliminated-inscription:hover {
+    transform: translateY(-2px);
+    border-color: #dc3545;
+    background-color: #fff1f2;
+    color: #b02a37;
+    box-shadow: 0 0.25rem 0.65rem rgb(176 42 55 / 16%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eliminated-inscription,
+    .eliminated-inscription:hover {
+        transition: none;
+        transform: none;
+    }
+}
