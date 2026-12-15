@@ -43,6 +43,16 @@
                 Ainda não há candidatos convocados neste processo seletivo.
             </div>
         @else
+            <div class="row mb-3">
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <label for="pcd-filter" class="form-label">Exibir candidatos</label>
+                    <select id="pcd-filter" class="form-select">
+                        <option value="all">Todos os candidatos</option>
+                        <option value="pcd">Somente PcDs</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="table-responsive">
                 <table id="calls" class="table table-striped">
                     <thead class="table-success">
@@ -104,7 +114,7 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            $('#calls').DataTable({
+            const callsTable = $('#calls').DataTable({
                 language: {
                     url: 'https://cdn.datatables.net/plug-ins/1.13.4/i18n/pt-BR.json'
                 },
@@ -151,6 +161,11 @@
                 //         className: 'text-center'
                 //     }
                 // ]
+            });
+
+            $('#pcd-filter').on('change', function() {
+                const pcdOnly = this.value === 'pcd';
+                callsTable.column(6).search(pcdOnly ? '^Sim$' : '', pcdOnly, false).draw();
             });
         });
     </script>
