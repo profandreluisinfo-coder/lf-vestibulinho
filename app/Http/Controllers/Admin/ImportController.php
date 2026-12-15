@@ -84,6 +84,37 @@ class ImportController extends Controller
 
         $tiedKeys = $tied->mapWithKeys(fn($t) => [$t->score . '|' . $t->birth => true]);
 
+        $scoreBuckets = Result::query()
+            ->join('inscriptions', 'results.inscription_id', '=', 'inscriptions.id')
+            ->where('inscriptions.process_id', $process->id)
+            ->whereNotNull('results.score')
+            ->selectRaw('FLOOR(results.score / 10) * 10 as score_start')
+            ->selectRaw('COUNT(*) as total')
+            ->selectRaw('COALESCE(SUM(results.classified), 0) as classified_count')
+            ->groupBy('score_start')
+            ->orderBy('score_start')
+            ->get()
+            ->keyBy(fn($bucket) => (int) $bucket->score_start);
+
+        $scoreDistribution = collect();
+
+        if ($scoreBuckets->isNotEmpty()) {
+            $firstScoreStart = (int) $scoreBuckets->keys()->min();
+            $lastScoreStart = (int) $scoreBuckets->keys()->max();
+
+            for ($scoreStart = $firstScoreStart; $scoreStart <= $lastScoreStart; $scoreStart += 10) {
+                $bucket = $scoreBuckets->get($scoreStart);
+                $classifiedCount = (int) ($bucket->classified_count ?? 0);
+                $total = (int) ($bucket->total ?? 0);
+
+                $scoreDistribution->push([
+                    'label' => $scoreStart . '–' . ($scoreStart + 9),
+                    'classified' => $classifiedCount,
+                    'eliminated' => $total - $classifiedCount,
+                ]);
+            }
+        }
+
         // $vacancies = (int) $process?->courses()->sum('course_process.vacancies');
         $vacancies = (int) Course::sum('vacancies');
         $limit = $vacancies * ExamRankingService::LIST_MULTIPLIER;
@@ -146,6 +177,7 @@ class ImportController extends Controller
             'process',
             'results',
             'stats',
+            'scoreDistribution',
             'tied',
             'tiedKeys',
             'situation',

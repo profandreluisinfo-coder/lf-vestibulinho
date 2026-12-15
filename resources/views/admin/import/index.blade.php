@@ -95,9 +95,13 @@
             <div class="row g-3 mb-4">
                 <div class="col-6 col-xl">
                     <div class="card border-0 shadow-sm h-100">
-                        <div class="card-body">
+                        <div class="card-body d-flex flex-column align-items-start">
                             <div class="text-muted small">Candidatos com nota</div>
                             <div class="fs-4 fw-semibold">{{ $stats->scored }}</div>
+                            <button type="button" class="btn btn-outline-primary btn-sm mt-auto"
+                                data-bs-toggle="modal" data-bs-target="#scoreDistributionModal">
+                                <i class="bi bi-bar-chart-line me-1"></i>Ver distribuição
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -152,6 +156,37 @@
                             <div class="text-muted small">
                                 {{ $tied->isNotEmpty() ? 'Dividem a mesma posição; o edital não define outro desempate.' : 'Nenhum empate.' }}
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="scoreDistributionModal" tabindex="-1"
+                aria-labelledby="scoreDistributionModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="scoreDistributionModalLabel">Distribuição das notas</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p class="small text-muted mb-3">
+                                Quantidade de candidatos por faixa de 10 pontos. Verde indica classificados; vermelho, eliminados.
+                            </p>
+                            <div style="height: 360px; max-height: 60vh; min-height: 260px;">
+                                <canvas id="scoreDistributionChart" role="img"
+                                    aria-label="Gráfico de candidatos por faixa de pontuação, divididos entre classificados e eliminados"
+                                    aria-describedby="scoreDistributionText"></canvas>
+                            </div>
+                            <div class="visually-hidden" id="scoreDistributionText">
+                                @foreach ($scoreDistribution as $bucket)
+                                    {{ $bucket['label'] }} pontos: {{ $bucket['classified'] }} classificados e {{ $bucket['eliminated'] }} eliminados.
+                                @endforeach
+                            </div>
+                            <script type="application/json" id="scoreDistributionData">@json($scoreDistribution)</script>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Fechar</button>
                         </div>
                     </div>
                 </div>
@@ -267,3 +302,10 @@
 
     </div>
 @endsection
+
+@push('scripts')
+    @if ((int) $stats->scored > 0)
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+        <script src="{{ asset('assets/js/admin/import/score-distribution.js') }}?v={{ filemtime(public_path('assets/js/admin/import/score-distribution.js')) }}"></script>
+    @endif
+@endpush
