@@ -154,7 +154,7 @@
                                 {{ $tied->sum('total') }}
                             </div>
                             <div class="text-muted small">
-                                {{ $tied->isNotEmpty() ? 'Dividem a mesma posição; o edital não define outro desempate.' : 'Nenhum empate.' }}
+                                {{ $tied->isNotEmpty() ? 'Dividem a mesma posição; o edital não define outro critério de desempate.' : 'Nenhum empate.' }}
                             </div>
                         </div>
                     </div>

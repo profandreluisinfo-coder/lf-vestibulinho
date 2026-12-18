@@ -156,13 +156,13 @@
                     </tr>
                     <tr class="h579">
                         <th colspan="2">NOME DO ESTUDANTE</th>
-                        <td colspan="6">{{ $user?->name ?? '-' }}</td>
-                        <th class="fs75" colspan="2">CONTATO</th>
+                        <td colspan="6" class="fs10">{{ $user?->name ?? '-' }}</td>
+                        <th colspan="2">CONTATO</th>
                         <td colspan="2">{{ $user?->phone ?? '-' }}</td>
                     </tr>
                     <tr class="h662">
                         <th colspan="2">NOME SOCIAL/AFETIVO<br>(DECR. 55588/10)</th>
-                        <td colspan="10">{{ $lgbt?->status === 'accepted' ? $lgbt->name : '-' }}</td>
+                        <td colspan="10" class="fs10">{{ $lgbt?->status === 'accepted' ? $lgbt->name : '-' }}</td>
                     </tr>
                     <tr class="h1158 dupla">
                         @php

@@ -45,8 +45,8 @@
                     <label for="file" class="form-label required">Selecione um arquivo Excel (.xlsx) com as notas dos
                         candidatos</label>
 
-                    <input type="file" name="file" id="file" class="form-control" aria-describedby="fileHelp">
-                    <small id="fileHelp" class="form-text text-muted" style="font-size: 0.65rem;">Dúvidas? Clique <a
+                    <input type="file" name="file" id="file" class="form-control mb-2" aria-describedby="fileHelp">
+                    <small id="fileHelp" class="form-text text-muted" style="font-size: 0.8rem;">Dúvidas? Clique <a
                             href="#" data-bs-toggle="modal" data-bs-target="#helpModal">aqui</a></small>
                 </div>
 
@@ -102,6 +102,8 @@
                                         substituirá os dados anteriores.</span>
                                     <span><i class="bi bi-check2-circle text-success me-2"></i>Formato aceito:
                                         .xlsx (máx. 10MB)</span>
+                                    <span><i class="bi bi-check2-circle text-success me-2"></i>Não é necessário
+                                        classificar os candidatos na planilha do Excel antes da importação.</span>
                                 </div>
                             </div>
                         </div>
